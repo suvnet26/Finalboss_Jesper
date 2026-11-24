@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Internetbank.Core/Internetbank.Core.csproj" />
+    <Project Path="src/Internetbank.Infrastructure/Internetbank.Infrastructure.csproj" />
+    <Project Path="src/InternetbankAdmin.UI/InternetbankAdmin.UI.csproj" />
+    <Project Path="src/InternetbankCustomer.UI/InternetbankCustomer.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Internetbank.Tests/Internetbank.Tests.csproj" />
+  </Folder>
+</Solution>
