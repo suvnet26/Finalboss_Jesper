@@ -6,4 +6,10 @@ public class Admin : UserBase
         : base(id, fName, lName, ssn, email, address)
     {
     }
+
+    public void UpdateContactInfo(string email, string address)
+    {
+        Email = email;
+        Address = address;
+    }
 }
