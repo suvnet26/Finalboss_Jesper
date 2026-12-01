@@ -10,4 +10,10 @@ public class Customer : UserBase
         PhoneNr = phoneNr;
     }
 
+    public void UpdateContactInfo(string email, string address, string phoneNr)
+    {
+        Email = email;
+        Address = address;
+        PhoneNr = phoneNr;
+    }
 }
