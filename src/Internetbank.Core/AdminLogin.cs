@@ -42,4 +42,9 @@ public class AdminLogin
             LockedUntil = DateTime.UtcNow.AddMinutes(15);
         }
     }
+
+    public bool IsLocked()
+    {
+        return LockedUntil.HasValue && LockedUntil.Value > DateTime.UtcNow;
+    }
 }
