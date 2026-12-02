@@ -35,4 +35,13 @@ public class CustomerLogin
         FailedAttempts = 0;
         LockedUntil = null;
     }
+
+    public void RecordFailedLogin()
+    {
+        FailedAttempts++;
+        if (FailedAttempts >= 3)
+        {
+            LockedUntil = DateTime.UtcNow.AddMinutes(15);
+        }
+    }
 }
