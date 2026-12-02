@@ -26,4 +26,11 @@ public class AdminLogin
         ArgumentException.ThrowIfNullOrEmpty(newPasswordHash);
         PasswordHash = newPasswordHash;
     }
+
+    public void RecordSuccessfulLogin()
+    {
+        LastLogin = DateTime.UtcNow;
+        FailedAttempts = 0;
+        LockedUntil = null;
+    }
 }
