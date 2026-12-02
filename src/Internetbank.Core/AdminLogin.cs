@@ -11,6 +11,8 @@ public class AdminLogin
     private AdminLogin(){}
     public AdminLogin(int adminId, string passwordHash)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(adminId);
+        ArgumentException.ThrowIfNullOrEmpty(passwordHash);
         AdminId = adminId;
         LastLogin = null;
         FailedAttempts = 0;
@@ -21,6 +23,7 @@ public class AdminLogin
 
     public void UpdatePassword(string newPasswordHash)
     {
+        ArgumentException.ThrowIfNullOrEmpty(newPasswordHash);
         PasswordHash = newPasswordHash;
     }
 }
