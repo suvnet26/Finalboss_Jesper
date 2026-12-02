@@ -19,3 +19,8 @@ public class AccountPermission
         RoleId = roleId;
         DailyLimit = dailyLimit;
     }
+
+    public void UpdateDailyLimit(decimal? newDailyLimit)
+    {
+        DailyLimit = newDailyLimit;
+    }
