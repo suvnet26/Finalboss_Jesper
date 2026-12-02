@@ -24,3 +24,10 @@ public class AccountPermission
     {
         DailyLimit = newDailyLimit;
     }
+
+    public void UpdateRole(int newRoleId)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(newRoleId);
+        RoleId = newRoleId;
+    }
+}
