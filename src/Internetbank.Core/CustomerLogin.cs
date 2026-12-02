@@ -13,6 +13,8 @@ public class CustomerLogin
 
     public CustomerLogin(int customerId, string passwordHash)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(customerId);
+        ArgumentException.ThrowIfNullOrEmpty(passwordHash);
         CustomerId = customerId;
         LastLogin = null;
         FailedAttempts = 0;
@@ -23,6 +25,7 @@ public class CustomerLogin
 
     public void UpdatePassword(string newPasswordHash)
     {
+        ArgumentException.ThrowIfNullOrEmpty(newPasswordHash);
         PasswordHash = newPasswordHash;
     }
 }
