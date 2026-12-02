@@ -4,6 +4,8 @@ public class Customer : UserBase
 {
     public string PhoneNr { get; private set; }
 
+    private Customer(){}
+
     public Customer(int id, string fName, string lName, string ssn, string email, string address, string phoneNr)
         : base(id, fName, lName, ssn, email, address)
     {

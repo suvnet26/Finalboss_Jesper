@@ -7,7 +7,9 @@ public class CustomerLogin
     public DateTime? LastLogin { get; private set; }
     public int FailedAttempts { get; private set; }
     public DateTime? LockedUntil { get; private set; }
-    public bool IsActive {get; private set; }
+    public bool IsActive { get; private set; }
+
+    private CustomerLogin(){} // Constructor for use by Dapper
 
     public CustomerLogin(int customerId, string passwordHash)
     {
