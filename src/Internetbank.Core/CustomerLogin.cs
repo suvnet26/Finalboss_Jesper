@@ -49,4 +49,9 @@ public class CustomerLogin
     {
         return LockedUntil.HasValue && LockedUntil.Value > DateTime.UtcNow;
     }
+
+    public void Deactivate()
+    {
+        IsActive = false;
+    }
 }
