@@ -54,4 +54,9 @@ public class CustomerLogin
     {
         IsActive = false;
     }
+
+    public void Activate()
+    {
+        IsActive = true;
+    }
 }
