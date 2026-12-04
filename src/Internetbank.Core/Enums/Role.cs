@@ -1,4 +1,4 @@
-namespace Internetbank.Core;
+namespace Internetbank.Core.Enums;
 
 public enum Role
 {

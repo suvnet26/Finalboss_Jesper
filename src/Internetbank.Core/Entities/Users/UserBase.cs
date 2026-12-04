@@ -1,4 +1,4 @@
-namespace Internetbank.Core;
+namespace Internetbank.Core.Entities.Users;
 
 public abstract class UserBase
 {
