@@ -33,4 +33,43 @@ public class DebitCard
         OnlinePurchase = onlinePurchase;
         ForeignPurchase = foreignPurchase;
     }
+
+    public void UpdateDailyLimit(decimal? dailyLimit)
+    {
+        if (dailyLimit.HasValue)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(dailyLimit.Value, nameof(dailyLimit));
+        }
+        DailyLimit = dailyLimit;
+    }
+
+    public void EnableOnlinePurchase()
+    {
+        OnlinePurchase = true;
+    }
+
+    public void DisableOnlinePurchase()
+    {
+        OnlinePurchase = false;
+    }
+
+    public void EnableForeignPurchase()
+    {
+        ForeignPurchase = true;
+    }
+
+    public void DisableForeignPurchase()
+    {
+        ForeignPurchase = false;
+    }
+
+    public void DisableCard()
+    {
+        CardStatus = false;
+    }
+
+    public void EnableCard()
+    {
+        CardStatus = true;
+    }
 }
