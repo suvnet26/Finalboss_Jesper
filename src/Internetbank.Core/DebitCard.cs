@@ -14,14 +14,21 @@ public class DebitCard
 
     private DebitCard() { }
 
-    public DebitCard(int id, int accountId, int customerId, string cardNumber, DateOnly expireDate, bool cardStatus, decimal dailyLimit, bool onlinePurchase, bool foreignPurchase)
+    public DebitCard( int accountId, int customerId, string cardNumber, DateTime expireDate, decimal? dailyLimit, bool onlinePurchase, bool foreignPurchase)
     {
-        Id = id;
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(accountId);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(customerId);
+
+        if (dailyLimit.HasValue)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(dailyLimit.Value, nameof(dailyLimit));
+        }
+
         AccountId = accountId;
         CustomerId = customerId;
         CardNumber = cardNumber;
         ExpireDate = expireDate;
-        CardStatus = cardStatus;
+        CardStatus = true;
         DailyLimit = dailyLimit;
         OnlinePurchase = onlinePurchase;
         ForeignPurchase = foreignPurchase;
