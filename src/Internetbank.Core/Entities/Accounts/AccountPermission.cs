@@ -1,4 +1,5 @@
-namespace Internetbank.Core;
+using Internetbank.Core.Enums;
+namespace Internetbank.Core.Entities.Accounts;
 
 public class AccountPermission
 {

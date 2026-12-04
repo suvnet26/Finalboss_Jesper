@@ -1,4 +1,4 @@
-namespace Internetbank.Core;
+namespace Internetbank.Core.Entities.Accounts;
 
 public class DebitCard
 {
