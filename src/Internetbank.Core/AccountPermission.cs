@@ -4,16 +4,19 @@ public class AccountPermission
 {
     public int CustomerId { get; private set; }
     public int AccountId { get; private set; }
-    public int RoleId { get; private set; }
+    public Role RoleId { get; private set; }
     public decimal? DailyLimit { get; private set; }
 
     private AccountPermission(){}
 
-    public AccountPermission(int customerId, int accountId, int roleId, decimal? dailyLimit)
+    public AccountPermission(int customerId, int accountId, Role roleId, decimal? dailyLimit)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(customerId);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(accountId);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(roleId);
+        if (!Enum.IsDefined(typeof(Role), roleId))
+        {
+            throw new ArgumentOutOfRangeException(nameof(roleId), "Ogiltig roll angiven.");
+        }
         CustomerId = customerId;
         AccountId = accountId;
         RoleId = roleId;
@@ -25,9 +28,12 @@ public class AccountPermission
         DailyLimit = newDailyLimit;
     }
 
-    public void UpdateRole(int newRoleId)
+    public void UpdateRole(Role newRoleId)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(newRoleId);
+        if (!Enum.IsDefined(typeof(Role), newRoleId))
+        {
+            throw new ArgumentOutOfRangeException(nameof(newRoleId), "Ogiltig roll angiven.");
+        }
         RoleId = newRoleId;
     }
 }
