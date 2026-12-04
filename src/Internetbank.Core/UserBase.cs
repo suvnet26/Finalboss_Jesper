@@ -1,0 +1,23 @@
+namespace Internetbank.Core;
+
+public abstract class UserBase
+{
+    public int Id { get; protected set;}
+    public string FName { get; protected set; }
+    public string LName { get; protected set; }
+    public string SSN { get; protected set; }
+    public string Email { get; protected set; }
+    public string Address { get; protected set; }
+
+    protected UserBase(){}
+
+    protected UserBase(int id, string fName, string lName, string ssn, string email, string address)
+    {
+        Id = id;
+        FName = fName;
+        LName = lName;
+        SSN = ssn;
+        Email = email;
+        Address = address;
+    }
+}

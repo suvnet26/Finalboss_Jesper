@@ -1,0 +1,39 @@
+namespace Internetbank.Core;
+
+public class AccountPermission
+{
+    public int CustomerId { get; private set; }
+    public int AccountId { get; private set; }
+    public Role RoleId { get; private set; }
+    public decimal? DailyLimit { get; private set; }
+
+    private AccountPermission(){}
+
+    public AccountPermission(int customerId, int accountId, Role roleId, decimal? dailyLimit)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(customerId);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(accountId);
+        if (!Enum.IsDefined(typeof(Role), roleId))
+        {
+            throw new ArgumentOutOfRangeException(nameof(roleId), "Ogiltig roll angiven.");
+        }
+        CustomerId = customerId;
+        AccountId = accountId;
+        RoleId = roleId;
+        DailyLimit = dailyLimit;
+    }
+
+    public void UpdateDailyLimit(decimal? newDailyLimit)
+    {
+        DailyLimit = newDailyLimit;
+    }
+
+    public void UpdateRole(Role newRoleId)
+    {
+        if (!Enum.IsDefined(typeof(Role), newRoleId))
+        {
+            throw new ArgumentOutOfRangeException(nameof(newRoleId), "Ogiltig roll angiven.");
+        }
+        RoleId = newRoleId;
+    }
+}
