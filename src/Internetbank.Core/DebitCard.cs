@@ -6,9 +6,9 @@ public class DebitCard
     public int AccountId { get; private set; }
     public int CustomerId { get; private set; }
     public string CardNumber { get; private set; }
-    public DateOnly ExpireDate { get; private set; }
+    public DateTime ExpireDate { get; private set; }
     public bool CardStatus { get; private set; }
-    public decimal DailyLimit { get; private set; }
+    public decimal? DailyLimit { get; private set; }
     public bool OnlinePurchase { get; private set; }
     public bool ForeignPurchase { get; private set; }
 
