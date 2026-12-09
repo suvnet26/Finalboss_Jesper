@@ -13,4 +13,12 @@ public class Admin : UserBase
         Email = email;
         Address = address;
     }
+
+    public void UpdateDetails(string fName, string lName, string email, string address)
+    {
+        FName = fName;
+        LName = lName;
+        Email = email;
+        Address = address;
+    }
 }

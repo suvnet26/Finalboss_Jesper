@@ -18,4 +18,13 @@ public class Customer : UserBase
         Address = address;
         PhoneNr = phoneNr;
     }
+
+    public void UpdateDetails(string fName, string lName, string email, string address, string phoneNr)
+    {
+        FName = fName;
+        LName = lName;
+        Email = email;
+        Address = address;
+        PhoneNr = phoneNr;
+    }
 }
