@@ -16,4 +16,11 @@
     <ProjectReference Include="..\Internetbank.Core\Internetbank.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="..\connectionString.txt"
+          Link="connectionString.txt"
+          CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('..\connectionString.txt')" />
+  </ItemGroup>
+
 </Project>
