@@ -1,17 +1,17 @@
 namespace Internetbank.Core.Entities.Transactions;
 
-public class Transaction
+public record Transaction
 {
-    public int Id { get; private set; }
-    public int? FromAccountId { get; private set; }
-    public int? ToAccountId { get; private set; }
-    public string? ExternalSource { get; private set; }
-    public decimal Amount { get; private set; }
-    public DateTime TransactionDate { get; private set; }
-    public string? Message { get; private set; }
-    public string TransactionType { get; private set; }
-    public int? InitiatedByCustomerId { get; private set; }
-    public int? InitiatedByAdminId { get; private set; }
+    public int Id { get; init; }
+    public int? FromAccountId { get; init; }
+    public int? ToAccountId { get; init; }
+    public string? ExternalSource { get; init; }
+    public decimal Amount { get; init; }
+    public DateTime TransactionDate { get; init; }
+    public string? Message { get; init; }
+    public string TransactionType { get; init; }
+    public int? InitiatedByCustomerId { get; init; }
+    public int? InitiatedByAdminId { get; init; }
 
     private Transaction() { }
 
