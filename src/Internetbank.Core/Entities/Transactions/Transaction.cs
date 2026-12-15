@@ -11,10 +11,11 @@ public class Transaction
     public string? Message { get; private set; }
     public string TransactionType { get; private set; }
     public int? InitiatedByCustomerId { get; private set; }
+    public int? InitiatedByAdminId { get; private set; }
 
     private Transaction() { }
 
-    public Transaction(int id, int? fromAccountId, int? toAccountId, string? externalSource, decimal amount, DateTime transactionDate, string? message, string transactionType, int? initiatedByCustomerId)
+    public Transaction(int id, int? fromAccountId, int? toAccountId, string? externalSource, decimal amount, DateTime transactionDate, string? message, string transactionType, int? initiatedByCustomerId, int? initiatedByAdminId)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
         ArgumentException.ThrowIfNullOrWhiteSpace(transactionType);
@@ -27,5 +28,6 @@ public class Transaction
         Message = message;
         TransactionType = transactionType;
         InitiatedByCustomerId = initiatedByCustomerId;
+        InitiatedByAdminId = initiatedByAdminId;
     }
 }
