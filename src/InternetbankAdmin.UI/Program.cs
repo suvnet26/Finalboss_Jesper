@@ -1,9 +1,47 @@
 ﻿namespace InternetbankAdmin.UI;
 
+using System.Text;
+using Internetbank.Core.Services;
+using Internetbank.Infrastructure.Repositories;
+using Internetbank.Infrastructure.Security;
+using InternetbankAdmin.UI.Screens;
+
 class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        Console.InputEncoding = Encoding.UTF8;
+        Console.OutputEncoding = Encoding.UTF8;
+
+        string connectionStringPath = Path.Combine(AppContext.BaseDirectory, "connectionString.txt");
+        if (!File.Exists(connectionStringPath))
+        {
+            Console.WriteLine($"Kunde inte hitta anslutningssträngen på: {connectionStringPath}");
+            return;
+        }
+
+        string connectionString = File.ReadAllText(connectionStringPath).Trim();
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            Console.WriteLine("Anslutningssträngen i connectionString.txt är tom.");
+            return;
+        }
+
+        // Infrastructure
+        var passwordHasher = new PasswordHasher();
+        var adminRepo = new AdminRepo(connectionString);
+        var adminLoginRepo = new AdminLoginRepo(connectionString);
+
+        // Core services
+        var adminService = new AdminService(adminRepo, passwordHasher);
+        var adminAuthService = new AdminAuthService(adminLoginRepo, adminRepo, passwordHasher);
+
+        // UI screens
+        var loginScreen = new LoginScreen(adminAuthService);
+        var registerScreen = new RegisterAdminScreen(adminService);
+        var dashboardScreen = new AdminDashboardScreen();
+        var welcomeScreen = new WelcomeScreen(loginScreen, registerScreen, dashboardScreen);
+
+        welcomeScreen.Show();
     }
 }
