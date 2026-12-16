@@ -31,15 +31,20 @@ class Program
         var passwordHasher = new PasswordHasher();
         var adminRepo = new AdminRepo(connectionString);
         var adminLoginRepo = new AdminLoginRepo(connectionString);
+        var customerRepo = new CustomerRepo(connectionString);
+        var accountRepo = new AccountRepo(connectionString);
 
         // Core services
         var adminService = new AdminService(adminRepo, passwordHasher);
         var adminAuthService = new AdminAuthService(adminLoginRepo, adminRepo, passwordHasher);
+        var customerService = new CustomerService(customerRepo, passwordHasher);
+        var accountService = new AccountService(accountRepo, customerRepo);
 
         // UI screens
         var loginScreen = new LoginScreen(adminAuthService);
         var registerScreen = new RegisterAdminScreen(adminService);
-        var dashboardScreen = new AdminDashboardScreen();
+        var manageAccountsScreen = new ManageAccountsScreen(customerService, accountService);
+        var dashboardScreen = new AdminDashboardScreen(manageAccountsScreen);
         var welcomeScreen = new WelcomeScreen(loginScreen, registerScreen, dashboardScreen);
 
         welcomeScreen.Show();

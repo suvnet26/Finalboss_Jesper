@@ -5,6 +5,13 @@ using InternetbankAdmin.UI.Helpers;
 
 public class AdminDashboardScreen
 {
+    private readonly ManageAccountsScreen _manageAccountsScreen;
+
+    public AdminDashboardScreen(ManageAccountsScreen manageAccountsScreen)
+    {
+        _manageAccountsScreen = manageAccountsScreen;
+    }
+
     public void Show(Admin admin)
     {
         while (true)
@@ -23,6 +30,10 @@ public class AdminDashboardScreen
 
             switch (Console.ReadLine()?.Trim())
             {
+                case "2":
+                    _manageAccountsScreen.Show();
+                    break;
+
                 case "0":
                     return;
 
