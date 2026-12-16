@@ -9,11 +9,22 @@ public class CustomerDashboardScreen
 {
     private readonly IAccountService _accountService;
     private readonly OpenAccountScreen _openAccountScreen;
+    private readonly TransferScreen _transferScreen;
+    private readonly DepositWithdrawScreen _depositWithdrawScreen;
+    private readonly TransactionHistoryScreen _transactionHistoryScreen;
 
-    public CustomerDashboardScreen(IAccountService accountService, OpenAccountScreen openAccountScreen)
+    public CustomerDashboardScreen(
+        IAccountService accountService,
+        OpenAccountScreen openAccountScreen,
+        TransferScreen transferScreen,
+        DepositWithdrawScreen depositWithdrawScreen,
+        TransactionHistoryScreen transactionHistoryScreen)
     {
         _accountService = accountService;
         _openAccountScreen = openAccountScreen;
+        _transferScreen = transferScreen;
+        _depositWithdrawScreen = depositWithdrawScreen;
+        _transactionHistoryScreen = transactionHistoryScreen;
     }
 
     public void Show(Customer customer)
@@ -36,6 +47,18 @@ public class CustomerDashboardScreen
 
             switch (Console.ReadLine()?.Trim())
             {
+                case "1":
+                    _transferScreen.Show(customer);
+                    break;
+
+                case "2":
+                    _depositWithdrawScreen.Show(customer);
+                    break;
+
+                case "3":
+                    _transactionHistoryScreen.Show(customer);
+                    break;
+
                 case "4":
                     _openAccountScreen.Show(customer);
                     break;

@@ -32,17 +32,29 @@ class Program
         var customerRepo = new CustomerRepo(connectionString);
         var customerLoginRepo = new CustomerLoginRepo(connectionString);
         var accountRepo = new AccountRepo(connectionString);
+        var accountPermissionRepo = new AccountPermissionRepo(connectionString);
+        var transactionRepo = new TransactionRepo(connectionString);
+        var adminRepo = new AdminRepo(connectionString);
 
         // Core services
         var customerService = new CustomerService(customerRepo, passwordHasher);
         var customerAuthService = new CustomerAuthService(customerLoginRepo, customerRepo, passwordHasher);
         var accountService = new AccountService(accountRepo, customerRepo);
+        var transactionService = new TransactionService(transactionRepo, accountRepo, accountPermissionRepo, adminRepo);
 
         // UI screens
         var loginScreen = new LoginScreen(customerAuthService);
         var registerScreen = new RegisterCustomerScreen(customerService);
         var openAccountScreen = new OpenAccountScreen(accountService);
-        var dashboardScreen = new CustomerDashboardScreen(accountService, openAccountScreen);
+        var transferScreen = new TransferScreen(accountService, transactionService);
+        var depositWithdrawScreen = new DepositWithdrawScreen(accountService, transactionService);
+        var transactionHistoryScreen = new TransactionHistoryScreen(accountService, transactionService);
+        var dashboardScreen = new CustomerDashboardScreen(
+            accountService,
+            openAccountScreen,
+            transferScreen,
+            depositWithdrawScreen,
+            transactionHistoryScreen);
         var welcomeScreen = new WelcomeScreen(loginScreen, registerScreen, dashboardScreen);
 
         welcomeScreen.Show();
