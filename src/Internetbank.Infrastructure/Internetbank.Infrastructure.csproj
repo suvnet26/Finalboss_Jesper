@@ -7,12 +7,20 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
     <PackageReference Include="Dapper" Version="2.1.100" />
     <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Internetbank.Core\Internetbank.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\connectionString.txt"
+          Link="connectionString.txt"
+          CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('..\connectionString.txt')" />
   </ItemGroup>
 
 </Project>
