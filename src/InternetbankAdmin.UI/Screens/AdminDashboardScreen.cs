@@ -6,10 +6,14 @@ using InternetbankAdmin.UI.Helpers;
 public class AdminDashboardScreen
 {
     private readonly ManageAccountsScreen _manageAccountsScreen;
+    private readonly ManageTransactionsScreen _manageTransactionsScreen;
 
-    public AdminDashboardScreen(ManageAccountsScreen manageAccountsScreen)
+    public AdminDashboardScreen(
+        ManageAccountsScreen manageAccountsScreen,
+        ManageTransactionsScreen manageTransactionsScreen)
     {
         _manageAccountsScreen = manageAccountsScreen;
+        _manageTransactionsScreen = manageTransactionsScreen;
     }
 
     public void Show(Admin admin)
@@ -21,7 +25,7 @@ public class AdminDashboardScreen
             Console.WriteLine("--- Vad vill du göra? ---");
             Console.WriteLine("1. Hantera kunder");
             Console.WriteLine("2. Hantera bankkonton och behörigheter");
-            Console.WriteLine("3. Visa transaktioner");
+            Console.WriteLine("3. Hantera och visa transaktioner");
             Console.WriteLine("4. Hantera inloggningar (aktivera / lås upp)");
             Console.WriteLine("5. Hantera administratörer");
             Console.WriteLine("6. Egna kontoinställningar och lösenord");
@@ -32,6 +36,10 @@ public class AdminDashboardScreen
             {
                 case "2":
                     _manageAccountsScreen.Show();
+                    break;
+
+                case "3":
+                    _manageTransactionsScreen.Show(admin);
                     break;
 
                 case "0":
