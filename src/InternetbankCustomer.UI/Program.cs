@@ -40,6 +40,7 @@ class Program
         var customerService = new CustomerService(customerRepo, passwordHasher);
         var customerAuthService = new CustomerAuthService(customerLoginRepo, customerRepo, passwordHasher);
         var accountService = new AccountService(accountRepo, customerRepo);
+        var accountPermissionService = new AccountPermissionService(accountPermissionRepo, accountRepo, customerRepo, adminRepo);
         var transactionService = new TransactionService(transactionRepo, accountRepo, accountPermissionRepo, adminRepo);
 
         // UI screens
@@ -49,12 +50,14 @@ class Program
         var transferScreen = new TransferScreen(accountService, transactionService);
         var depositWithdrawScreen = new DepositWithdrawScreen(accountService, transactionService);
         var transactionHistoryScreen = new TransactionHistoryScreen(accountService, transactionService);
+        var accountPermissionsScreen = new AccountPermissionsScreen(accountService, accountPermissionService, customerService);
         var dashboardScreen = new CustomerDashboardScreen(
             accountService,
             openAccountScreen,
             transferScreen,
             depositWithdrawScreen,
-            transactionHistoryScreen);
+            transactionHistoryScreen,
+            accountPermissionsScreen);
         var welcomeScreen = new WelcomeScreen(loginScreen, registerScreen, dashboardScreen);
 
         welcomeScreen.Show();

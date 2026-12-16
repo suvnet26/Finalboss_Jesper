@@ -12,19 +12,22 @@ public class CustomerDashboardScreen
     private readonly TransferScreen _transferScreen;
     private readonly DepositWithdrawScreen _depositWithdrawScreen;
     private readonly TransactionHistoryScreen _transactionHistoryScreen;
+    private readonly AccountPermissionsScreen _accountPermissionsScreen;
 
     public CustomerDashboardScreen(
         IAccountService accountService,
         OpenAccountScreen openAccountScreen,
         TransferScreen transferScreen,
         DepositWithdrawScreen depositWithdrawScreen,
-        TransactionHistoryScreen transactionHistoryScreen)
+        TransactionHistoryScreen transactionHistoryScreen,
+        AccountPermissionsScreen accountPermissionsScreen)
     {
         _accountService = accountService;
         _openAccountScreen = openAccountScreen;
         _transferScreen = transferScreen;
         _depositWithdrawScreen = depositWithdrawScreen;
         _transactionHistoryScreen = transactionHistoryScreen;
+        _accountPermissionsScreen = accountPermissionsScreen;
     }
 
     public void Show(Customer customer)
@@ -40,7 +43,7 @@ public class CustomerDashboardScreen
             Console.WriteLine("2. Sätt in / Ta ut pengar");
             Console.WriteLine("3. Visa transaktionshistorik");
             Console.WriteLine("4. Öppna ett nytt bankkonto");
-            Console.WriteLine("5. Hantera betalkort och behörigheter");
+            Console.WriteLine("5. Hantera kontobehörigheter");
             Console.WriteLine("6. Kontoinställningar och lösenord");
             Console.WriteLine("0. Logga ut");
             Console.Write("\nVälj ett alternativ: ");
@@ -61,6 +64,10 @@ public class CustomerDashboardScreen
 
                 case "4":
                     _openAccountScreen.Show(customer);
+                    break;
+
+                case "5":
+                    _accountPermissionsScreen.Show(customer);
                     break;
 
                 case "0":
