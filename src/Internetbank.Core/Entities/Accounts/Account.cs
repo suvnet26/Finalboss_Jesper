@@ -1,5 +1,6 @@
 namespace Internetbank.Core.Entities.Accounts;
 
+// representerar ett bankkonto i systemet, private set gör att man inte råkar ändra värden direkt utifrån
 public class Account
 {
     public int Id { get; private set; }
@@ -9,6 +10,7 @@ public class Account
     public DateTime CreationDate { get; private set; }
     public int PrimaryOwnerId { get; private set; }
 
+    // tom konstruktor som Dapper behöver när den skapar objekt från databasen
     private Account()
     {
         AccountNumber = string.Empty;

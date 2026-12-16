@@ -5,6 +5,7 @@ using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 using InternetbankCustomer.UI.Helpers;
 
+// låter en inloggad kund öppna ett nytt löne-, spar- eller ungdomskonto
 public class OpenAccountScreen
 {
     private readonly IAccountService _accountService;

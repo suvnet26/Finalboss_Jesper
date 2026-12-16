@@ -1,5 +1,6 @@
 namespace Internetbank.Core.Entities.Users;
 
+// inloggningsdata för admin (funkar på samma sätt som CustomerLogin)
 public class AdminLogin
 {
     public int AdminId { get; private set; }
@@ -8,7 +9,7 @@ public class AdminLogin
     public int FailedAttempts { get; private set; }
     public DateTime? LockedUntil { get; private set; }
     public bool IsActive { get; private set; }
-    private AdminLogin(){}
+    private AdminLogin(){} // tom konstruktor för Dapper
     public AdminLogin(int adminId, string passwordHash)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(adminId);
@@ -27,6 +28,7 @@ public class AdminLogin
         PasswordHash = newPasswordHash;
     }
 
+    // lyckad inloggning -> nollställ fel och spara tiden
     public void RecordSuccessfulLogin()
     {
         LastLogin = DateTime.UtcNow;
@@ -34,6 +36,7 @@ public class AdminLogin
         LockedUntil = null;
     }
 
+    // misslyckad inloggning -> låser kontot i 15 minuter efter 3 fel
     public void RecordFailedLogin()
     {
         FailedAttempts++;

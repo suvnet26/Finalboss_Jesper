@@ -6,6 +6,7 @@ using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 using InternetbankCustomer.UI.Helpers;
 
+// visar alla gamla transaktioner för ett valt konto med + eller - beroende på om pengarna kom in eller ut
 public class TransactionHistoryScreen
 {
     private readonly IAccountService _accountService;
@@ -52,6 +53,7 @@ public class TransactionHistoryScreen
         ConsoleHelper.Pause();
     }
 
+    // skriver ut en snygg rad för varje transaktion och kollar om det är + (in) eller - (ut)
     private void PrintTransactionRow(Transaction tx, int currentAccountId)
     {
         bool isIncoming = tx.ToAccountId == currentAccountId;

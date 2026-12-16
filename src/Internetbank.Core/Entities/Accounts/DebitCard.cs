@@ -1,5 +1,6 @@
 namespace Internetbank.Core.Entities.Accounts;
 
+// modell för bankkort, förberedd för framtida kortfunktioner (spärra kort, onlineköp osv)
 public class DebitCard
 {
     public int Id { get; private set; }

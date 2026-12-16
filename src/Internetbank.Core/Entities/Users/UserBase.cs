@@ -1,5 +1,6 @@
 namespace Internetbank.Core.Entities.Users;
 
+// basklass för både Customer och Admin så vi slipper skriva samma egenskaper två gånger (arv)
 public abstract class UserBase
 {
     public int Id { get; protected set;}

@@ -4,6 +4,7 @@ using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 using InternetbankAdmin.UI.Helpers;
 
+// skärmen för att logga in som admin
 public class LoginScreen
 {
     private readonly IAdminAuthService _authService;
@@ -20,6 +21,7 @@ public class LoginScreen
         string ssn = ConsoleHelper.ReadRequired("Personnummer (ÅÅÅÅMMDD-XXXX): ");
         string password = ConsoleHelper.ReadPassword("Lösenord: ");
 
+        // fångar eventuella fel från servicen (t.ex. om kontot är låst) så programmet inte kraschar
         try
         {
             Admin? admin = _authService.Login(ssn, password);

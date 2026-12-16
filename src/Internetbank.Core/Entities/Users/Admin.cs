@@ -1,7 +1,9 @@
 namespace Internetbank.Core.Entities.Users;
 
+// administratörsklass som ärver grundinfo från UserBase
 public class Admin : UserBase
 {
+    // tom konstruktor för Dapper
     private Admin(){}
     public Admin(int id, string fName, string lName, string ssn, string email, string address)
         : base(id, fName, lName, ssn, email, address)

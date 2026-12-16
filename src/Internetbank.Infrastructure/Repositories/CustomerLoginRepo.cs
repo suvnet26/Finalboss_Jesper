@@ -4,6 +4,7 @@ using Dapper;
 using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 
+// hämtar och uppdaterar inloggningsinfo för kunder i CustomerLogin-tabellen
 public class CustomerLoginRepo : BaseRepo, ICustomerLoginRepo
 {
     public CustomerLoginRepo(string connectionString) : base(connectionString) { }
@@ -20,6 +21,7 @@ public class CustomerLoginRepo : BaseRepo, ICustomerLoginRepo
         return connection.QuerySingleOrDefault<CustomerLogin>(sql, new { CustomerId = customerId });
     }
 
+    // joinar med Customer-tabellen för att hitta inloggningen via personnummer
     public CustomerLogin? GetBySsn(string ssn)
     {
         const string sql = """
@@ -33,6 +35,7 @@ public class CustomerLoginRepo : BaseRepo, ICustomerLoginRepo
         return connection.QuerySingleOrDefault<CustomerLogin>(sql, new { SSN = ssn });
     }
 
+    // uppdaterar t.ex. antal felaktiga försök, låstid eller senaste inloggning
     public void Update(CustomerLogin login)
     {
         const string sql = """

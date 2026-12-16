@@ -2,6 +2,7 @@ namespace Internetbank.Core.Services;
 using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 
+// inte klar än, tänkt för att kunna låsa upp kundkonton eller byta lösenord åt kunder
 public class CustomerLoginManagementService : ICustomerLoginManagementService
 {
     private readonly ICustomerLoginRepo _customerLoginRepo;

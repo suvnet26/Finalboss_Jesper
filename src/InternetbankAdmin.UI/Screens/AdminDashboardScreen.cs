@@ -3,6 +3,7 @@ namespace InternetbankAdmin.UI.Screens;
 using Internetbank.Core.Entities.Users;
 using InternetbankAdmin.UI.Helpers;
 
+// huvudmenyn efter att en admin har loggat in
 public class AdminDashboardScreen
 {
     private readonly ManageAccountsScreen _manageAccountsScreen;

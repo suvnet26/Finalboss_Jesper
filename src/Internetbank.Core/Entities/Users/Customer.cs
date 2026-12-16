@@ -1,9 +1,11 @@
 namespace Internetbank.Core.Entities.Users;
 
+// kundklass som ärver från UserBase och lägger till telefonnummer
 public class Customer : UserBase
 {
     public string PhoneNr { get; private set; }
 
+    // tom konstruktor för Dapper
     private Customer(){}
 
     public Customer(int id, string fName, string lName, string ssn, string email, string address, string phoneNr)

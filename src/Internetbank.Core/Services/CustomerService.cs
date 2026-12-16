@@ -3,6 +3,7 @@ using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 using Internetbank.Core.Validation;
 
+// sköter kund-grejer som att registrera nya kunder och hämta kunder
 public class CustomerService : ICustomerService
 {
     private readonly ICustomerRepo _customerRepo;
@@ -14,8 +15,10 @@ public class CustomerService : ICustomerService
         _passwordHasher = passwordHasher;
     }
 
+    // validerar all info, hashar lösenordet och sparar kunden + inloggningen i databasen
     public Customer RegisterCustomer(string fName, string lName, string ssn, string email, string address, string phoneNr, string password)
     {
+        // tar bort extra mellanslag i början och slutet på allt man skrivit in
         fName = fName?.Trim() ?? string.Empty;
         lName = lName?.Trim() ?? string.Empty;
         ssn = ssn?.Trim() ?? string.Empty;
@@ -28,6 +31,7 @@ public class CustomerService : ICustomerService
         if (string.IsNullOrWhiteSpace(ssn))
             throw new ArgumentException("Personnummer måste anges.");
 
+        // kollar att personnumret är giltigt och formaterar det rätt
         ssn = SsnValidator.NormalizeAndValidate(ssn);
 
         if (string.IsNullOrWhiteSpace(email))
@@ -39,15 +43,17 @@ public class CustomerService : ICustomerService
         if (string.IsNullOrWhiteSpace(password) || password.Length < 6)
             throw new ArgumentException("Lösenordet måste vara minst 6 tecken långt.");
 
+        // kollar så ingen redan har samma personnummer eller mejl
         if (_customerRepo.GetBySsn(ssn) is not null)
             throw new InvalidOperationException("En kund med det personnumret finns redan.");
 
         if (_customerRepo.GetByEmail(email) is not null)
             throw new InvalidOperationException("En kund med den e-postadressen finns redan.");
 
+        // hashar lösenordet med BCrypt så vi aldrig sparar det i klartext
         string passwordHash = _passwordHasher.HashPassword(password);
 
-        // Id is 0 because MySQL generates it via AUTO_INCREMENT
+        // id är 0 här för databasen fixar id själv med AUTO_INCREMENT
         var customer = new Customer(0, fName, lName, ssn, email, address, phoneNr);
         int newId = _customerRepo.CreateWithLogin(customer, passwordHash);
 

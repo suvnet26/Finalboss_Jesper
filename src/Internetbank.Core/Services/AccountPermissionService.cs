@@ -4,6 +4,7 @@ using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Enums;
 using Internetbank.Core.Interfaces;
 
+// här ligger alla regler för vem som får dela konton, byta roller och ändra dagliga gränser
 public class AccountPermissionService : IAccountPermissionService
 {
     private readonly IAccountPermissionRepo _accountPermissionRepo;
@@ -23,8 +24,9 @@ public class AccountPermissionService : IAccountPermissionService
         _adminRepo = adminRepo;
     }
 
-    // --- Customer-initiated operations ---
+    // --- Metoder när en kund gör ändringar ---
 
+    // ger en annan kund tillgång till kontot (bara ägaren får göra detta)
     public AccountPermission GrantAccess(int accountId, int actingCustomerId, int targetCustomerId, Role role, decimal? dailyLimit = null)
     {
         Account account = GetRequiredAccount(accountId);
@@ -57,7 +59,7 @@ public class AccountPermissionService : IAccountPermissionService
         RevokeAccessInternal(account, targetCustomerId);
     }
 
-    // --- Admin-initiated operations ---
+    // --- Metoder när en admin gör ändringar (kollar bara att adminen finns) ---
 
     public AccountPermission AdminGrantAccess(int accountId, int actingAdminId, int targetCustomerId, Role role, decimal? dailyLimit = null)
     {
@@ -91,7 +93,7 @@ public class AccountPermissionService : IAccountPermissionService
         RevokeAccessInternal(account, targetCustomerId);
     }
 
-    // --- Queries ---
+    // --- Hämta behörigheter ---
 
     public AccountPermission? GetPermission(int accountId, int customerId)
     {
@@ -113,7 +115,7 @@ public class AccountPermissionService : IAccountPermissionService
         return _accountPermissionRepo.Get(accountId, customerId) is not null;
     }
 
-    // --- Internal shared logic ---
+    // --- Gemensam logik som både kund- och admin-metoderna använder så vi slipper duplicera kod ---
 
     private AccountPermission GrantAccessInternal(Account account, int targetCustomerId, Role role, decimal? dailyLimit)
     {
@@ -123,6 +125,7 @@ public class AccountPermissionService : IAccountPermissionService
         if (_customerRepo.GetById(targetCustomerId) is null)
             throw new InvalidOperationException("Kunden som ska läggas till hittades inte.");
 
+        // kollar så kunden inte redan finns på kontot
         if (_accountPermissionRepo.Get(account.Id, targetCustomerId) is not null)
             throw new InvalidOperationException("Kunden har redan behörighet till detta konto.");
 
@@ -135,6 +138,7 @@ public class AccountPermissionService : IAccountPermissionService
     {
         ValidateAssignableRole(newRole);
 
+        // huvudägaren får aldrig byta bort sin roll
         if (targetCustomerId == account.PrimaryOwnerId)
             throw new InvalidOperationException("Kontots huvudägare kan inte ändra roll.");
 
@@ -156,6 +160,7 @@ public class AccountPermissionService : IAccountPermissionService
 
     private void RevokeAccessInternal(Account account, int targetCustomerId)
     {
+        // huvudägaren ska inte kunna tas bort från sitt eget konto
         if (targetCustomerId == account.PrimaryOwnerId)
             throw new InvalidOperationException("Kontots huvudägare kan inte tas bort från kontot.");
 
@@ -165,7 +170,7 @@ public class AccountPermissionService : IAccountPermissionService
         _accountPermissionRepo.Delete(account.Id, targetCustomerId);
     }
 
-    // --- Private validation helpers ---
+    // --- Hjälpmetoder för validering och behörighetskoll ---
 
     private Account GetRequiredAccount(int accountId)
     {
@@ -179,6 +184,7 @@ public class AccountPermissionService : IAccountPermissionService
             ?? throw new InvalidOperationException("Kunden saknar behörighet till detta konto.");
     }
 
+    // kollar så att kunden faktiskt är Owner (ägare) på kontot
     private void ValidateCustomerCanManageAccount(int accountId, int actingCustomerId)
     {
         AccountPermission? actorPermission = _accountPermissionRepo.Get(accountId, actingCustomerId);
@@ -186,6 +192,7 @@ public class AccountPermissionService : IAccountPermissionService
             throw new UnauthorizedAccessException("Endast kontots ägare kan hantera behörigheter för detta konto.");
     }
 
+    // ägare får ändra allas dagliga gräns, medägare får bara ändra sin egen, barn får inte ändra alls
     private void ValidateCustomerCanUpdateDailyLimit(int accountId, int actingCustomerId, int targetCustomerId)
     {
         AccountPermission? actorPermission = _accountPermissionRepo.Get(accountId, actingCustomerId);
@@ -210,6 +217,7 @@ public class AccountPermissionService : IAccountPermissionService
             throw new InvalidOperationException("Administratören hittades inte.");
     }
 
+    // man kan bara ge rollerna Medägare eller Barn, det får bara finnas en huvudägare
     private static void ValidateAssignableRole(Role role)
     {
         if (!Enum.IsDefined(typeof(Role), role))

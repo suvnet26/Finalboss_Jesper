@@ -5,6 +5,7 @@ using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Entities.Transactions;
 using Internetbank.Core.Interfaces;
 
+// sköter alla regler runt överföringar, insättningar och uttag (typ saldo, behörighet och daglig gräns)
 public class TransactionService : ITransactionService
 {
     private const int MaxMessageLength = 128;
@@ -27,8 +28,9 @@ public class TransactionService : ITransactionService
         _adminRepo = adminRepo;
     }
 
-    // --- Customer-initiated transactions ---
+    // --- Transaktioner som en kund gör ---
 
+    // för över pengar från ett konto till ett annat
     public Transaction Transfer(int fromAccountId, int toAccountId, int initiatedByCustomerId, decimal amount, string? message = null)
     {
         ValidateAmount(amount);
@@ -38,7 +40,7 @@ public class TransactionService : ITransactionService
 
         string? normalizedMessage = NormalizeMessage(message);
 
-        // Customer must have permission on the sender account (receiver can be any account)
+        // kunden måste ha behörighet på från-kontot (till-kontot kan tillhöra vem som helst)
         AccountPermission permission = GetRequiredPermission(fromAccountId, initiatedByCustomerId);
 
         Account fromAccount = _accountRepo.GetById(fromAccountId)
@@ -47,6 +49,7 @@ public class TransactionService : ITransactionService
         if (_accountRepo.GetById(toAccountId) is null)
             throw new InvalidOperationException("Mottagarkontot hittades inte.");
 
+        // kollar både daglig gräns och att det finns nog med pengar på kontot
         DateTime now = DateTime.Now;
         ValidateDailyLimit(permission, amount, now);
         ValidateSufficientBalance(fromAccount, amount);
@@ -63,17 +66,19 @@ public class TransactionService : ITransactionService
             initiatedByCustomerId: initiatedByCustomerId,
             initiatedByAdminId: null);
 
+        // skickar vidare till repot som gör själva databas-transaktionen, sen lägger vi på det nya id:t
         int newId = _transactionRepo.ExecuteTransfer(transaction);
         return transaction with { Id = newId };
     }
 
+    // sätter in pengar på ett konto från en extern källa (t.ex. Swish eller bankomat)
     public Transaction Deposit(int toAccountId, int initiatedByCustomerId, decimal amount, string externalSource, string? message = null)
     {
         ValidateAmount(amount);
         string normalizedSource = NormalizeExternalSource(externalSource);
         string? normalizedMessage = NormalizeMessage(message);
 
-        // Customer can only deposit into accounts they have access to
+        // kunden får bara sätta in pengar på konton den har tillgång till
         GetRequiredPermission(toAccountId, initiatedByCustomerId);
 
         if (_accountRepo.GetById(toAccountId) is null)
@@ -95,6 +100,7 @@ public class TransactionService : ITransactionService
         return transaction with { Id = newId };
     }
 
+    // tar ut pengar från ett konto (kollar både behörighet, daglig gräns och saldo)
     public Transaction Withdraw(int fromAccountId, int initiatedByCustomerId, decimal amount, string externalSource, string? message = null)
     {
         ValidateAmount(amount);
@@ -126,7 +132,7 @@ public class TransactionService : ITransactionService
         return transaction with { Id = newId };
     }
 
-    // --- Admin-initiated transactions ---
+    // --- Transaktioner som en admin gör (hoppar över daglig gräns men kollar fortfarande saldo) ---
 
     public Transaction AdminTransfer(int fromAccountId, int toAccountId, int initiatedByAdminId, decimal amount, string? message = null)
     {
@@ -216,7 +222,7 @@ public class TransactionService : ITransactionService
         return transaction with { Id = newId };
     }
 
-    // --- Queries ---
+    // --- Hämta historik och kolla daglig gräns ---
 
     public Transaction? GetById(int transactionId)
     {
@@ -243,6 +249,7 @@ public class TransactionService : ITransactionService
         return _transactionRepo.GetAll(from, to);
     }
 
+    // räknar ut hur mycket pengar kunden har kvar av sin dagliga gräns idag
     public decimal? GetRemainingDailyLimit(int accountId, int customerId)
     {
         AccountPermission permission = GetRequiredPermission(accountId, customerId);
@@ -255,11 +262,13 @@ public class TransactionService : ITransactionService
             customerId,
             DateOnly.FromDateTime(DateTime.Now));
 
+        // Math.Max så det inte blir ett minusbelopp om gränsen sänkts efteråt
         return Math.Max(0m, permission.DailyLimit.Value - spentToday);
     }
 
-    // --- Private validation helpers ---
+    // --- Privata hjälpmetoder som kollar så allt är okej innan vi sparar ---
 
+    // beloppet måste vara större än 0 och ha max 2 decimaler
     private static void ValidateAmount(decimal amount)
     {
         if (amount <= 0)
@@ -269,6 +278,7 @@ public class TransactionService : ITransactionService
             throw new ArgumentException("Beloppet får ha högst två decimaler.", nameof(amount));
     }
 
+    // fixar meddelandet och kollar så det inte är för långt
     private static string? NormalizeMessage(string? message)
     {
         if (string.IsNullOrWhiteSpace(message))
@@ -294,12 +304,14 @@ public class TransactionService : ITransactionService
         return trimmed;
     }
 
+    // hämtar behörigheten och kastar fel direkt om kunden inte får röra kontot
     private AccountPermission GetRequiredPermission(int accountId, int customerId)
     {
         return _accountPermissionRepo.Get(accountId, customerId)
             ?? throw new UnauthorizedAccessException("Du saknar behörighet för det valda kontot.");
     }
 
+    // kollar om dagens utgående pengar + det nya beloppet går över den dagliga gränsen
     private void ValidateDailyLimit(AccountPermission permission, decimal amount, DateTime now)
     {
         if (permission.DailyLimit is null)

@@ -5,6 +5,7 @@ using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 using InternetbankCustomer.UI.Helpers;
 
+// kundens startsida efter inloggning - visar alla konton och huvudmenyn
 public class CustomerDashboardScreen
 {
     private readonly IAccountService _accountService;

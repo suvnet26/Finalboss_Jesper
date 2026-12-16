@@ -3,6 +3,7 @@ using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Entities.Transactions;
 using Internetbank.Core.Interfaces;
 
+// inte implementerad än, tänkt för att kunna skapa och hantera bankkort senare
 public class DebitCardService : IDebitCardService
 {
     private readonly IDebitCardRepo _debitCardRepo;

@@ -4,6 +4,7 @@ using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 using InternetbankCustomer.UI.Helpers;
 
+// inloggningsskärmen för kunder
 public class LoginScreen
 {
     private readonly ICustomerAuthService _authService;
@@ -20,6 +21,7 @@ public class LoginScreen
         string ssn = ConsoleHelper.ReadRequired("Personnummer (ÅÅÅÅMMDD-XXXX): ");
         string password = ConsoleHelper.ReadPassword("Lösenord: ");
 
+        // använder try/catch så t.ex. låst konto visas som ett snyggt meddelande istället för krasch
         try
         {
             Customer? customer = _authService.Login(ssn, password);

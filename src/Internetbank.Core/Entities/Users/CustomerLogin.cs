@@ -1,5 +1,6 @@
 namespace Internetbank.Core.Entities.Users;
 
+// håller koll på inloggningsuppgifter för en kund (hashat lösenord, felaktiga försök och om kontot är låst)
 public class CustomerLogin
 {
     public int CustomerId { get; private set; }
@@ -9,7 +10,7 @@ public class CustomerLogin
     public DateTime? LockedUntil { get; private set; }
     public bool IsActive { get; private set; }
 
-    private CustomerLogin(){} // Constructor for use by Dapper
+    private CustomerLogin(){} // tom konstruktor som Dapper behöver
 
     public CustomerLogin(int customerId, string passwordHash)
     {
@@ -29,13 +30,15 @@ public class CustomerLogin
         PasswordHash = newPasswordHash;
     }
 
-        public void RecordSuccessfulLogin()
+    // när man lyckas logga in nollställs felaktiga försök och låsningen tas bort
+    public void RecordSuccessfulLogin()
     {
         LastLogin = DateTime.UtcNow;
         FailedAttempts = 0;
         LockedUntil = null;
     }
 
+    // räknar upp felaktiga försök och låser kontot i 15 min om man skrivit fel 3 gånger
     public void RecordFailedLogin()
     {
         FailedAttempts++;
@@ -45,6 +48,7 @@ public class CustomerLogin
         }
     }
 
+    // kollar om kontot fortfarande är låst just nu
     public bool IsLocked()
     {
         return LockedUntil.HasValue && LockedUntil.Value > DateTime.UtcNow;

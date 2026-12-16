@@ -3,6 +3,7 @@ namespace InternetbankCustomer.UI.Screens;
 using Internetbank.Core.Entities.Users;
 using InternetbankCustomer.UI.Helpers;
 
+// startskärmen för kunder där man väljer att logga in eller registrera sig
 public class WelcomeScreen
 {
     private readonly LoginScreen _loginScreen;

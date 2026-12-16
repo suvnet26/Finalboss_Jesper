@@ -4,10 +4,12 @@ using Dapper;
 using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Interfaces;
 
+// sköter CRUD mot tabellen AccountPermissions (lägga till, hämta, ändra och ta bort behörigheter)
 public class AccountPermissionRepo : BaseRepo, IAccountPermissionRepo
 {
     public AccountPermissionRepo(string connectionString) : base(connectionString) { }
 
+    // lägger till en ny behörighet för en kund på ett konto
     public void Add(AccountPermission permission)
     {
         const string sql = """
@@ -20,11 +22,12 @@ public class AccountPermissionRepo : BaseRepo, IAccountPermissionRepo
         {
             permission.CustomerId,
             permission.AccountId,
-            RoleId = (int)permission.RoleId,
+            RoleId = (int)permission.RoleId, // gör om enumen till en int för databasen
             permission.DailyLimit
         });
     }
 
+    // hämtar behörigheten för en specifik kund på ett specifikt konto
     public AccountPermission? Get(int accountId, int customerId)
     {
         const string sql = """

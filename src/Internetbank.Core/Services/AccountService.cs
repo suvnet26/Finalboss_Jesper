@@ -3,8 +3,10 @@ namespace Internetbank.Core.Services;
 using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Interfaces;
 
+// sköter logiken för bankkonton, t.ex. att öppna nya konton och slumpa fram kontonummer
 public class AccountService : IAccountService
 {
+    // bara dom här kontotyperna är okej att öppna
     private static readonly string[] AllowedAccountTypes =
     [
         "Lönekonto",
@@ -15,12 +17,14 @@ public class AccountService : IAccountService
     private readonly IAccountRepo _accountRepo;
     private readonly ICustomerRepo _customerRepo;
 
+    // tar in repos via konstruktorn (dependency injection)
     public AccountService(IAccountRepo accountRepo, ICustomerRepo customerRepo)
     {
         _accountRepo = accountRepo;
         _customerRepo = customerRepo;
     }
 
+    // öppnar ett nytt konto åt en kund med 0 kr i saldo och gör kunden till ägare
     public Account OpenAccount(int primaryOwnerId, string accountType)
     {
         accountType = accountType?.Trim() ?? string.Empty;
@@ -34,7 +38,7 @@ public class AccountService : IAccountService
         string accountNumber = GenerateUniqueAccountNumber();
         DateTime creationDate = DateTime.Today;
 
-        // Id is 0 because MySQL generates it via AUTO_INCREMENT
+        // sätter id till 0 här för databasen skapar ett riktigt id automatiskt (AUTO_INCREMENT)
         var account = new Account(0, accountNumber, accountType, 0m, creationDate, primaryOwnerId);
         int newId = _accountRepo.CreateWithOwnerPermission(account);
 
@@ -66,6 +70,7 @@ public class AccountService : IAccountService
         return _accountRepo.Search(searchTerm?.Trim() ?? string.Empty);
     }
 
+    // slumpar fram ett nytt kontonummer typ 8105-1234567 och kollar i databasen så ingen annan har samma
     private string GenerateUniqueAccountNumber()
     {
         string accountNumber;

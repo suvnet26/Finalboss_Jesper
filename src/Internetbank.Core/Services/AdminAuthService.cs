@@ -3,6 +3,7 @@ using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 using Internetbank.Core.Validation;
 
+// sköter inloggning för admins (funkar i princip likadant som CustomerAuthService)
 public class AdminAuthService : IAdminAuthService
 {
     private readonly IAdminLoginRepo _adminLoginRepo;
@@ -21,6 +22,7 @@ public class AdminAuthService : IAdminAuthService
         if (string.IsNullOrWhiteSpace(ssn) || string.IsNullOrWhiteSpace(password))
             return null;
 
+        // hämtar admin-inloggningen med personnumret
         AdminLogin? login = _adminLoginRepo.GetBySsn(SsnValidator.NormalizeForLookup(ssn));
         if (login is null)
             return null;
@@ -31,6 +33,7 @@ public class AdminAuthService : IAdminAuthService
         if (login.IsLocked())
             throw new InvalidOperationException($"Kontot är låst till {login.LockedUntil?.ToLocalTime():yyyy-MM-dd HH:mm}.");
 
+        // testar lösenordet mot hashen, misslyckas det så räknas det som ett fel-försök
         bool isValid = _passwordHasher.VerifyPassword(login.PasswordHash, password);
         if (!isValid)
         {
@@ -39,6 +42,7 @@ public class AdminAuthService : IAdminAuthService
             return null;
         }
 
+        // lyckad inloggning, uppdaterar i databasen och skickar tillbaka admin-objektet
         login.RecordSuccessfulLogin();
         _adminLoginRepo.Update(login);
 

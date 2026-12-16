@@ -4,10 +4,12 @@ using Dapper;
 using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 
+// databas-repo för administratörer (funkar likadant som CustomerRepo)
 public class AdminRepo : BaseRepo, IAdminRepo
 {
     public AdminRepo(string connectionString) : base(connectionString) { }
 
+    // skapar admin och adminens inloggning ihop i en transaktion så båda sparas eller ingen
     public int CreateWithLogin(Admin admin, string passwordHash)
     {
         using var connection = OpenConnection();

@@ -3,6 +3,7 @@ using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 using Internetbank.Core.Validation;
 
+// sköter registrering och hämtning av administratörer
 public class AdminService : IAdminService
 {
     private readonly IAdminRepo _adminRepo;
@@ -14,6 +15,7 @@ public class AdminService : IAdminService
         _passwordHasher = passwordHasher;
     }
 
+    // kollar att alla fält är ifyllda och inte redan finns, hashar lösenordet och skapar adminen
     public Admin RegisterAdmin(string fName, string lName, string ssn, string email, string address, string password)
     {
         fName = fName?.Trim() ?? string.Empty;
@@ -27,6 +29,7 @@ public class AdminService : IAdminService
         if (string.IsNullOrWhiteSpace(ssn))
             throw new ArgumentException("Personnummer måste anges.");
 
+        // validerar och fixar personnumret till ÅÅÅÅMMDD-XXXX
         ssn = SsnValidator.NormalizeAndValidate(ssn);
 
         if (string.IsNullOrWhiteSpace(email))
@@ -44,7 +47,7 @@ public class AdminService : IAdminService
 
         string passwordHash = _passwordHasher.HashPassword(password);
 
-        // Id is 0 because MySQL generates it via AUTO_INCREMENT
+        // id är 0 för MySQL skapar ett eget id via AUTO_INCREMENT
         var admin = new Admin(0, fName, lName, ssn, email, address);
         int newId = _adminRepo.CreateWithLogin(admin, passwordHash);
 

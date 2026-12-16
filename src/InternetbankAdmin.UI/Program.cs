@@ -6,13 +6,16 @@ using Internetbank.Infrastructure.Repositories;
 using Internetbank.Infrastructure.Security;
 using InternetbankAdmin.UI.Screens;
 
+// startpunkten för admin-programmet, här kopplar vi ihop hela projektet (repos -> services -> skärmar)
 class Program
 {
     static void Main(string[] args)
     {
+        // sätter UTF-8 så å, ä och ö funkar ordentligt i konsolen
         Console.InputEncoding = Encoding.UTF8;
         Console.OutputEncoding = Encoding.UTF8;
 
+        // läser in anslutningssträngen till databasen från textfilen istället för att hårdkoda lösenordet i koden
         string connectionStringPath = Path.Combine(AppContext.BaseDirectory, "connectionString.txt");
         if (!File.Exists(connectionStringPath))
         {
@@ -27,7 +30,7 @@ class Program
             return;
         }
 
-        // Infrastructure
+        // skapar allt i Infrastructure-lagret (databas-repos och lösenordshashare)
         var passwordHasher = new PasswordHasher();
         var adminRepo = new AdminRepo(connectionString);
         var adminLoginRepo = new AdminLoginRepo(connectionString);
@@ -36,7 +39,7 @@ class Program
         var accountPermissionRepo = new AccountPermissionRepo(connectionString);
         var transactionRepo = new TransactionRepo(connectionString);
 
-        // Core services
+        // skapar alla services i Core och skickar in repos (manuell dependency injection)
         var adminService = new AdminService(adminRepo, passwordHasher);
         var adminAuthService = new AdminAuthService(adminLoginRepo, adminRepo, passwordHasher);
         var customerService = new CustomerService(customerRepo, passwordHasher);
@@ -44,7 +47,7 @@ class Program
         var accountPermissionService = new AccountPermissionService(accountPermissionRepo, accountRepo, customerRepo, adminRepo);
         var transactionService = new TransactionService(transactionRepo, accountRepo, accountPermissionRepo, adminRepo);
 
-        // UI screens
+        // skapar alla UI-skärmar och kopplar ihop menyerna
         var loginScreen = new LoginScreen(adminAuthService);
         var registerScreen = new RegisterAdminScreen(adminService);
         var managePermissionsScreen = new ManagePermissionsScreen(customerService, accountService, accountPermissionService);
@@ -53,6 +56,7 @@ class Program
         var dashboardScreen = new AdminDashboardScreen(manageAccountsScreen, manageTransactionsScreen);
         var welcomeScreen = new WelcomeScreen(loginScreen, registerScreen, dashboardScreen);
 
+        // startar huvudmenyn
         welcomeScreen.Show();
     }
 }

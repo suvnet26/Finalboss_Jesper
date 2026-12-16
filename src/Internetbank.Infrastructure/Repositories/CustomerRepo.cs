@@ -4,10 +4,12 @@ using Dapper;
 using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 
+// databas-repo för kunder (Customer-tabellen)
 public class CustomerRepo : BaseRepo, ICustomerRepo
 {
     public CustomerRepo(string connectionString) : base(connectionString) { }
 
+    // skapar både kunden och kundens inloggningsrad i samma transaktion så antingen skapas båda eller ingen
     public int CreateWithLogin(Customer customer, string passwordHash)
     {
         using var connection = OpenConnection();
@@ -23,6 +25,7 @@ public class CustomerRepo : BaseRepo, ICustomerRepo
 
             int customerId = connection.ExecuteScalar<int>(insertCustomerSql, customer, transaction);
 
+            // sparar hashat lösenord och startvärden i CustomerLogin
             const string insertLoginSql = """
                 INSERT INTO CustomerLogin (CustomerId, PasswordHash, LastLogin, FailedAttempts, LockedUntil, IsActive)
                 VALUES (@CustomerId, @PasswordHash, NULL, 0, NULL, TRUE);
@@ -35,6 +38,7 @@ public class CustomerRepo : BaseRepo, ICustomerRepo
         }
         catch
         {
+            // om det skiter sig halvvägs backar vi allt
             transaction.Rollback();
             throw;
         }

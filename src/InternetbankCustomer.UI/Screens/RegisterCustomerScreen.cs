@@ -4,6 +4,7 @@ using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 using InternetbankCustomer.UI.Helpers;
 
+// skärmen för att skapa ett nytt kundkonto (all validering och lösenordshashning sker i CustomerService)
 public class RegisterCustomerScreen
 {
     private readonly ICustomerService _customerService;

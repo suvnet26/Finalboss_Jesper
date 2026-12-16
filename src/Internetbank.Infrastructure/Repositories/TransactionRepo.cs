@@ -4,8 +4,10 @@ using Dapper;
 using Internetbank.Core.Entities.Transactions;
 using Internetbank.Core.Interfaces;
 
+// sköter alla penga-transaktioner i databasen (superviktig klass eftersom saldon ändras här)
 public class TransactionRepo : BaseRepo, ITransactionRepo
 {
+    // återanvänder samma INSERT-fråga för både överföring, insättning och uttag
     private const string InsertTransactionSql = """
         INSERT INTO Transactions (
             FromAccountId,
@@ -44,6 +46,7 @@ public class TransactionRepo : BaseRepo, ITransactionRepo
         return connection.QuerySingleOrDefault<Transaction>(sql, new { Id = id });
     }
 
+    // gör en överföring i en SQL-transaktion så pengar aldrig kan dras utan att komma fram
     public int ExecuteTransfer(Transaction transaction)
     {
         if (transaction.FromAccountId is null || transaction.ToAccountId is null)
@@ -54,7 +57,7 @@ public class TransactionRepo : BaseRepo, ITransactionRepo
 
         try
         {
-            // Lock both accounts in consistent Id order to prevent deadlocks
+            // låser båda kontona i samma ordning (ORDER BY Id ASC) med FOR UPDATE så två samtidiga överföringar inte krockar (deadlock)
             const string lockSql = """
                 SELECT Id
                 FROM Account
@@ -71,6 +74,7 @@ public class TransactionRepo : BaseRepo, ITransactionRepo
             if (lockedIds.Count != 2)
                 throw new InvalidOperationException("Ett eller båda kontona hittades inte.");
 
+            // drar pengar från avsändaren, men bara om saldot faktiskt räcker (extra säkerhetskoll i SQL)
             const string debitSql = """
                 UPDATE Account
                 SET Balance = Balance - @Amount
@@ -86,6 +90,7 @@ public class TransactionRepo : BaseRepo, ITransactionRepo
             if (debitedRows == 0)
                 throw new InvalidOperationException("Otillräckligt saldo på avsändarkontot.");
 
+            // lägger till pengarna på mottagarkontot
             const string creditSql = """
                 UPDATE Account
                 SET Balance = Balance + @Amount
@@ -100,21 +105,25 @@ public class TransactionRepo : BaseRepo, ITransactionRepo
             if (creditedRows == 0)
                 throw new InvalidOperationException("Mottagarkontot hittades inte.");
 
+            // sparar själva kvittot/raden i Transactions-tabellen
             int newTransactionId = connection.ExecuteScalar<int>(
                 InsertTransactionSql,
                 transaction,
                 dbTransaction);
 
+            // allt gick bra -> spara alltihop på riktigt
             dbTransaction.Commit();
             return newTransactionId;
         }
         catch
         {
+            // om nåt går fel så backar vi allt så inga pengar försvinner
             dbTransaction.Rollback();
             throw;
         }
     }
 
+    // sätter in pengar på ett konto och sparar transaktionen i samma SQL-transaktion
     public int ExecuteDeposit(Transaction transaction)
     {
         if (transaction.ToAccountId is null)
@@ -125,6 +134,7 @@ public class TransactionRepo : BaseRepo, ITransactionRepo
 
         try
         {
+            // låser kontoraden medan vi uppdaterar saldot
             const string lockSql = """
                 SELECT Id
                 FROM Account
@@ -166,6 +176,7 @@ public class TransactionRepo : BaseRepo, ITransactionRepo
         }
     }
 
+    // tar ut pengar från ett konto och sparar transaktionen (med saldo-koll och rollback om nåt blir fel)
     public int ExecuteWithdrawal(Transaction transaction)
     {
         if (transaction.FromAccountId is null)
@@ -221,6 +232,7 @@ public class TransactionRepo : BaseRepo, ITransactionRepo
         }
     }
 
+    // hämtar alla transaktioner för ett konto (både inkommande och utgående), nyaste först
     public IEnumerable<Transaction> GetByAccountId(int accountId, DateTime? from = null, DateTime? to = null)
     {
         const string sql = """
@@ -280,6 +292,7 @@ public class TransactionRepo : BaseRepo, ITransactionRepo
         return connection.Query<Transaction>(sql, new { From = from, To = to });
     }
 
+    // summerar ihop hur mycket pengar en kund redan skickat/tagit ut idag (COALESCE gör så det blir 0 istället för null)
     public decimal GetDailyOutgoingTotal(int accountId, int customerId, DateOnly date, string? transactionType = null)
     {
         const string sql = """

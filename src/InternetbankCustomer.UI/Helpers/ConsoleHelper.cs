@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Text;
 using Internetbank.Core.Entities.Accounts;
 
+// hjälpklass för vanliga konsol-grejer som inmatning, belopp, lösenord och kontoval
 public static class ConsoleHelper
 {
     public static void PrintHeader(string title)
@@ -12,6 +13,7 @@ public static class ConsoleHelper
         Console.WriteLine($"=== {title} ===\n");
     }
 
+    // frågar om igen tills användaren skriver nåt som inte är tomt
     public static string ReadRequired(string prompt)
     {
         while (true)
@@ -33,6 +35,7 @@ public static class ConsoleHelper
         return string.IsNullOrWhiteSpace(input) ? null : input;
     }
 
+    // läser in ett belopp i kr, kollar att det är över 0 och har högst 2 decimaler
     public static decimal? ReadPositiveDecimal(string prompt)
     {
         while (true)
@@ -43,7 +46,7 @@ public static class ConsoleHelper
             if (string.IsNullOrWhiteSpace(input) || input == "0")
                 return null;
 
-            // Accept both comma (150,50) and dot (150.50), and ignore spaces (1 000)
+            // gör så man kan skriva både komma (150,50) och punkt (150.50), och tar bort mellanslag (1 000)
             string normalized = input.Replace(" ", string.Empty).Replace(',', '.');
 
             if (decimal.TryParse(normalized, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal value)
@@ -64,6 +67,7 @@ public static class ConsoleHelper
         return input is "j" or "ja" or "y" or "yes";
     }
 
+    // visar alla konton i en lista så kunden kan välja med siffra
     public static Account? SelectAccount(string title, List<Account> accounts)
     {
         Console.WriteLine(title);
@@ -88,6 +92,7 @@ public static class ConsoleHelper
         return accounts[choice - 1];
     }
 
+    // gömmer lösenordet med * medan man skriver så ingen bredvid kan se det
     public static string ReadPassword(string prompt)
     {
         while (true)
@@ -101,6 +106,7 @@ public static class ConsoleHelper
                 if (key.Key == ConsoleKey.Backspace && password.Length > 0)
                 {
                     password.Length--;
+                    // tar bort senaste stjärnan på skärmen
                     Console.Write("\b \b");
                 }
                 else if (!char.IsControl(key.KeyChar))

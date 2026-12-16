@@ -6,6 +6,7 @@ using Internetbank.Core.Enums;
 using Internetbank.Core.Interfaces;
 using InternetbankCustomer.UI.Helpers;
 
+// här hanterar kunder behörigheter på sina konton (olika menyer beroende på om man är Ägare, Medägare eller Barn)
 public class AccountPermissionsScreen
 {
     private readonly IAccountService _accountService;
@@ -62,6 +63,7 @@ public class AccountPermissionsScreen
                 return;
             }
 
+            // medägare får bara en mindre meny där dom kan ändra sin egen dagliga gräns
             if (myPermission.RoleId == Role.CoOwner)
             {
                 if (!HandleCoOwnerMenu(customer, account, myPermission))
@@ -70,6 +72,7 @@ public class AccountPermissionsScreen
                 continue;
             }
 
+            // barn (och andra som inte är ägare) får bara titta men inte ändra nåt
             if (myPermission.RoleId != Role.Owner)
             {
                 Console.WriteLine("\nDu kan inte ändra behörigheter eller daglig gräns för detta konto.");
@@ -395,7 +398,7 @@ public class AccountPermissionsScreen
         }
     }
 
-    // --- UI Helpers ---
+    // --- Hjälpmetoder för utskrift och val i menyn ---
 
     private Account? SelectAccountWithRole(List<Account> accounts, int customerId)
     {

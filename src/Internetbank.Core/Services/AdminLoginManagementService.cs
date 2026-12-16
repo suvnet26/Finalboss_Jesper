@@ -2,6 +2,7 @@ namespace Internetbank.Core.Services;
 using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 
+// inte klar än, tänkt för att t.ex. låsa upp eller återställa lösenord för admins
 public class AdminLoginManagementService : IAdminLoginManagementService
 {
     private readonly IAdminLoginRepo _adminLoginRepo;

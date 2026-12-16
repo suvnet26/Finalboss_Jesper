@@ -6,6 +6,7 @@ using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 using InternetbankCustomer.UI.Helpers;
 
+// skärmen för att föra över pengar mellan egna konton eller till någon annans kontonummer
 public class TransferScreen
 {
     private readonly IAccountService _accountService;
@@ -28,19 +29,20 @@ public class TransferScreen
             return;
         }
 
-        // Step 1: Pick sender account
+        // steg 1: välj vilket konto pengarna ska dras ifrån
         Account? fromAccount = ConsoleHelper.SelectAccount("Välj från-konto:", myAccounts);
         if (fromAccount is null)
             return;
 
+        // visar hur mycket som är kvar av den dagliga gränsen om kunden har en sån
         ShowRemainingLimitIfSet(fromAccount.Id, customer.Id);
 
-        // Step 2: Pick recipient account
+        // steg 2: välj mottagarkonto (eget konto eller ange kontonummer)
         Account? toAccount = PickRecipientAccount(myAccounts, fromAccount);
         if (toAccount is null)
             return;
 
-        // Step 3: Enter amount and optional message
+        // steg 3: skriv in belopp och valfritt meddelande
         Console.WriteLine();
         decimal? amount = ConsoleHelper.ReadPositiveDecimal("Belopp i kr (0 för att avbryta): ");
         if (amount is null)
@@ -48,7 +50,7 @@ public class TransferScreen
 
         string? message = ConsoleHelper.ReadOptional("Meddelande (valfritt, max 128 tecken): ");
 
-        // Step 4: Confirm
+        // steg 4: låt användaren dubbelkolla och bekräfta innan vi skickar
         Console.WriteLine("\n--- Bekräfta överföring ---");
         Console.WriteLine($"Från konto: [{fromAccount.AccountType}] {fromAccount.AccountNumber}");
         Console.WriteLine($"Till konto: [{toAccount.AccountType}] {toAccount.AccountNumber}");
@@ -63,7 +65,7 @@ public class TransferScreen
             return;
         }
 
-        // Step 5: Execute transfer
+        // steg 5: kör överföringen via TransactionService och visa kvitto med nya saldot
         try
         {
             Transaction tx = _transactionService.Transfer(

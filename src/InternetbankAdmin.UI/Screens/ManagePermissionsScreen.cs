@@ -6,6 +6,7 @@ using Internetbank.Core.Enums;
 using Internetbank.Core.Interfaces;
 using InternetbankAdmin.UI.Helpers;
 
+// låter en admin söka upp ett konto och lägga till/ta bort användare, byta roller eller ändra daglig gräns
 public class ManagePermissionsScreen
 {
     private readonly ICustomerService _customerService;
@@ -285,8 +286,9 @@ public class ManagePermissionsScreen
         }
     }
 
-    // --- Account Lookup & UI Helpers ---
+    // --- Hjälpmetoder för att söka konto och skriva ut listor ---
 
+    // admin kan hitta ett konto antingen med kontonummer eller via kundens personnummer
     private Account? FindAccount(string heading)
     {
         Console.WriteLine(heading);

@@ -6,6 +6,7 @@ using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 using InternetbankAdmin.UI.Helpers;
 
+// skärmen där admin kan göra insättningar, uttag, överföringar och kolla historik
 public class ManageTransactionsScreen
 {
     private readonly ICustomerService _customerService;
@@ -67,7 +68,7 @@ public class ManageTransactionsScreen
         }
     }
 
-    // --- 1. Admin Deposit ---
+    // --- 1. Admin gör insättning ---
 
     private void AdminDeposit(Admin admin)
     {
@@ -111,7 +112,7 @@ public class ManageTransactionsScreen
         }
     }
 
-    // --- 2. Admin Withdraw ---
+    // --- 2. Admin gör uttag ---
 
     private void AdminWithdraw(Admin admin)
     {
@@ -155,7 +156,7 @@ public class ManageTransactionsScreen
         }
     }
 
-    // --- 3. Admin Transfer ---
+    // --- 3. Admin gör överföring ---
 
     private void AdminTransfer(Admin admin)
     {
@@ -214,7 +215,7 @@ public class ManageTransactionsScreen
         }
     }
 
-    // --- 4 & 5. View History ---
+    // --- 4 & 5. Visa historik ---
 
     private void ViewAccountHistory()
     {
@@ -242,7 +243,7 @@ public class ManageTransactionsScreen
         ConsoleHelper.Pause();
     }
 
-    // --- Account Lookup Helpers ---
+    // --- Hjälpmetoder för att hitta konton ---
 
     private Account? FindAccount(string heading)
     {
@@ -292,7 +293,7 @@ public class ManageTransactionsScreen
         return ConsoleHelper.SelectAccount($"\nKonton för {customer.FName} {customer.LName}:", accounts);
     }
 
-    // --- Printing Helpers ---
+    // --- Hjälpmetoder för utskrift av kvitto och transaktionslista ---
 
     private void PrintSingleAccountReceipt(string heading, Transaction tx, int accountId)
     {

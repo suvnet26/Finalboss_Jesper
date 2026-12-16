@@ -5,17 +5,21 @@ using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Enums;
 using Internetbank.Core.Interfaces;
 
+// sköter alla databasfrågor för bankkonton med hjälp av Dapper
 public class AccountRepo : BaseRepo, IAccountRepo
 {
     public AccountRepo(string connectionString) : base(connectionString) { }
 
+    // skapar kontot OCH lägger till ägaren i AccountPermissions samtidigt i en transaktion
     public int CreateWithOwnerPermission(Account account)
     {
+        // using gör att kopplingen och transaktionen stängs automatiskt när metoden är klar
         using var connection = OpenConnection();
         using var transaction = connection.BeginTransaction();
 
         try
         {
+            // @-parametrar skyddar mot SQL-injection och LAST_INSERT_ID() ger oss id:t som MySQL skapade
             const string insertAccountSql = """
                 INSERT INTO Account (AccountNumber, AccountType, Balance, CreationDate, PrimaryOwnerId)
                 VALUES (@AccountNumber, @AccountType, @Balance, @CreationDate, @PrimaryOwnerId);
@@ -24,6 +28,7 @@ public class AccountRepo : BaseRepo, IAccountRepo
 
             int accountId = connection.ExecuteScalar<int>(insertAccountSql, account, transaction);
 
+            // lägger direkt till skaparen som Owner (ägare) utan daglig gräns
             const string insertPermissionSql = """
                 INSERT INTO AccountPermissions (CustomerId, AccountId, RoleId, DailyLimit)
                 VALUES (@CustomerId, @AccountId, @RoleId, NULL);
@@ -39,11 +44,13 @@ public class AccountRepo : BaseRepo, IAccountRepo
                 },
                 transaction);
 
+            // båda sakerna gick bra, spara i databasen
             transaction.Commit();
             return accountId;
         }
         catch
         {
+            // om nåt kraschar ångrar vi allt så det inte blir ett konto utan ägare
             transaction.Rollback();
             throw;
         }
@@ -73,6 +80,7 @@ public class AccountRepo : BaseRepo, IAccountRepo
         return connection.QuerySingleOrDefault<Account>(sql, new { AccountNumber = accountNumber });
     }
 
+    // hämtar alla konton en kund har tillgång till genom att joina med AccountPermissions
     public IEnumerable<Account> GetByCustomerId(int customerId)
     {
         const string sql = """
@@ -99,6 +107,7 @@ public class AccountRepo : BaseRepo, IAccountRepo
         return connection.Query<Account>(sql);
     }
 
+    // söker på kontonummer eller kontotyp med LIKE
     public IEnumerable<Account> Search(string searchTerm)
     {
         const string sql = """
@@ -113,6 +122,7 @@ public class AccountRepo : BaseRepo, IAccountRepo
         return connection.Query<Account>(sql, new { Search = $"%{searchTerm}%" });
     }
 
+    // kollar snabbt om ett kontonummer redan är upptaget
     public bool AccountNumberExists(string accountNumber)
     {
         const string sql = """

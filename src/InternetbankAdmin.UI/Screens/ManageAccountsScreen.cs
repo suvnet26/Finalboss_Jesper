@@ -6,6 +6,7 @@ using Internetbank.Core.Enums;
 using Internetbank.Core.Interfaces;
 using InternetbankAdmin.UI.Helpers;
 
+// här kan en admin skapa bankkonton åt kunder, se en kunds konton och gå vidare till behörigheter
 public class ManageAccountsScreen
 {
     private readonly ICustomerService _customerService;

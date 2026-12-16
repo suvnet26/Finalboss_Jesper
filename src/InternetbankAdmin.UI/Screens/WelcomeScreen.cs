@@ -3,6 +3,7 @@ namespace InternetbankAdmin.UI.Screens;
 using Internetbank.Core.Entities.Users;
 using InternetbankAdmin.UI.Helpers;
 
+// första menyn man ser i admin-appen (logga in, skapa ny admin eller avsluta)
 public class WelcomeScreen
 {
     private readonly LoginScreen _loginScreen;

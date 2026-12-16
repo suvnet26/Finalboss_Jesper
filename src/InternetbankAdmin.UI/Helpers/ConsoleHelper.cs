@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Text;
 using Internetbank.Core.Entities.Accounts;
 
+// hjälpklass för konsolen så vi slipper skriva samma inmatnings- och menykod på alla skärmar
 public static class ConsoleHelper
 {
     public static void PrintHeader(string title)
@@ -12,6 +13,7 @@ public static class ConsoleHelper
         Console.WriteLine($"=== {title} ===\n");
     }
 
+    // loopar tills användaren faktiskt skriver in nåt (får inte vara tomt)
     public static string ReadRequired(string prompt)
     {
         while (true)
@@ -26,6 +28,7 @@ public static class ConsoleHelper
         }
     }
 
+    // för valfria fält, skickar tillbaka null om användaren bara trycker enter
     public static string? ReadOptional(string prompt)
     {
         Console.Write(prompt);
@@ -33,6 +36,7 @@ public static class ConsoleHelper
         return string.IsNullOrWhiteSpace(input) ? null : input;
     }
 
+    // läser in ett pengabelopp och ser till att det är positivt och har max 2 decimaler
     public static decimal? ReadPositiveDecimal(string prompt)
     {
         while (true)
@@ -43,7 +47,7 @@ public static class ConsoleHelper
             if (string.IsNullOrWhiteSpace(input) || input == "0")
                 return null;
 
-            // Accept both comma (150,50) and dot (150.50), and ignore spaces (1 000)
+            // gör så man kan skriva både kommatecken (150,50), punkt (150.50) och mellanslag (1 000)
             string normalized = input.Replace(" ", string.Empty).Replace(',', '.');
 
             if (decimal.TryParse(normalized, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal value)
@@ -64,6 +68,7 @@ public static class ConsoleHelper
         return input is "j" or "ja" or "y" or "yes";
     }
 
+    // skriver ut en numrerad lista med konton och låter användaren välja ett
     public static Account? SelectAccount(string title, List<Account> accounts)
     {
         Console.WriteLine(title);
@@ -88,6 +93,7 @@ public static class ConsoleHelper
         return accounts[choice - 1];
     }
 
+    // läser in lösenord en tangent i taget och visar * istället för riktiga tecken (stöder även backspace)
     public static string ReadPassword(string prompt)
     {
         while (true)
@@ -101,6 +107,7 @@ public static class ConsoleHelper
                 if (key.Key == ConsoleKey.Backspace && password.Length > 0)
                 {
                     password.Length--;
+                    // suddar ut senaste stjärnan i konsolen
                     Console.Write("\b \b");
                 }
                 else if (!char.IsControl(key.KeyChar))

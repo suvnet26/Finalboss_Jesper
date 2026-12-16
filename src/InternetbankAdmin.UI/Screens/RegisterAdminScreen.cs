@@ -4,6 +4,7 @@ using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 using InternetbankAdmin.UI.Helpers;
 
+// skärmen för att registrera en ny administratör
 public class RegisterAdminScreen
 {
     private readonly IAdminService _adminService;

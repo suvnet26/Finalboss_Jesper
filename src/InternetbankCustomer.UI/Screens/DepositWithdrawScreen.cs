@@ -6,6 +6,7 @@ using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Interfaces;
 using InternetbankCustomer.UI.Helpers;
 
+// skärmen för att sätta in eller ta ut pengar (t.ex. via Swish, Bankomat eller bankkontor)
 public class DepositWithdrawScreen
 {
     private readonly IAccountService _accountService;
