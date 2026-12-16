@@ -9,6 +9,12 @@ public class Account
     public DateTime CreationDate { get; private set; }
     public int PrimaryOwnerId { get; private set; }
 
+    private Account()
+    {
+        AccountNumber = string.Empty;
+        AccountType = string.Empty;
+    }
+
     public Account(int id, string accountNumber, string accountType, decimal balance, DateTime creationDate, int primaryOwnerId)
     {
         Id = id;

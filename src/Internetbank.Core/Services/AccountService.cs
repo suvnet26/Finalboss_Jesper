@@ -1,9 +1,17 @@
 namespace Internetbank.Core.Services;
+
 using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Interfaces;
 
 public class AccountService : IAccountService
 {
+    private static readonly string[] AllowedAccountTypes =
+    [
+        "Lönekonto",
+        "Sparkonto",
+        "Ungdomskonto"
+    ];
+
     private readonly IAccountRepo _accountRepo;
     private readonly ICustomerRepo _customerRepo;
 
@@ -15,31 +23,59 @@ public class AccountService : IAccountService
 
     public Account OpenAccount(int primaryOwnerId, string accountType)
     {
-        throw new NotImplementedException();
+        accountType = accountType?.Trim() ?? string.Empty;
+
+        if (!AllowedAccountTypes.Contains(accountType))
+            throw new ArgumentException("Ogiltig kontotyp.");
+
+        if (_customerRepo.GetById(primaryOwnerId) is null)
+            throw new InvalidOperationException("Kunden hittades inte.");
+
+        string accountNumber = GenerateUniqueAccountNumber();
+        DateTime creationDate = DateTime.Today;
+
+        // Id is 0 because MySQL generates it via AUTO_INCREMENT
+        var account = new Account(0, accountNumber, accountType, 0m, creationDate, primaryOwnerId);
+        int newId = _accountRepo.CreateWithOwnerPermission(account);
+
+        return new Account(newId, accountNumber, accountType, 0m, creationDate, primaryOwnerId);
     }
 
     public Account? GetById(int accountId)
     {
-        throw new NotImplementedException();
+        return _accountRepo.GetById(accountId);
     }
 
     public Account? GetByAccountNumber(string accountNumber)
     {
-        throw new NotImplementedException();
+        return _accountRepo.GetByAccountNumber(accountNumber?.Trim() ?? string.Empty);
     }
 
     public IEnumerable<Account> GetAccessibleAccounts(int customerId)
     {
-        throw new NotImplementedException();
+        return _accountRepo.GetByCustomerId(customerId);
     }
 
     public IEnumerable<Account> GetAll()
     {
-        throw new NotImplementedException();
+        return _accountRepo.GetAll();
     }
 
     public IEnumerable<Account> Search(string searchTerm)
     {
-        throw new NotImplementedException();
+        return _accountRepo.Search(searchTerm?.Trim() ?? string.Empty);
+    }
+
+    private string GenerateUniqueAccountNumber()
+    {
+        string accountNumber;
+        do
+        {
+            int suffix = Random.Shared.Next(1_000_000, 10_000_000);
+            accountNumber = $"8105-{suffix}";
+        }
+        while (_accountRepo.AccountNumberExists(accountNumber));
+
+        return accountNumber;
     }
 }
