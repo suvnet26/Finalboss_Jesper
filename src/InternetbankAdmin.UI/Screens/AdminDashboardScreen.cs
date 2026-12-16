@@ -35,7 +35,7 @@ public class AdminDashboardScreen
             switch (Console.ReadLine()?.Trim())
             {
                 case "2":
-                    _manageAccountsScreen.Show();
+                    _manageAccountsScreen.Show(admin);
                     break;
 
                 case "3":

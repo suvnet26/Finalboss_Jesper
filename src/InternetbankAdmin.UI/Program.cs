@@ -41,12 +41,14 @@ class Program
         var adminAuthService = new AdminAuthService(adminLoginRepo, adminRepo, passwordHasher);
         var customerService = new CustomerService(customerRepo, passwordHasher);
         var accountService = new AccountService(accountRepo, customerRepo);
+        var accountPermissionService = new AccountPermissionService(accountPermissionRepo, accountRepo, customerRepo, adminRepo);
         var transactionService = new TransactionService(transactionRepo, accountRepo, accountPermissionRepo, adminRepo);
 
         // UI screens
         var loginScreen = new LoginScreen(adminAuthService);
         var registerScreen = new RegisterAdminScreen(adminService);
-        var manageAccountsScreen = new ManageAccountsScreen(customerService, accountService);
+        var managePermissionsScreen = new ManagePermissionsScreen(customerService, accountService, accountPermissionService);
+        var manageAccountsScreen = new ManageAccountsScreen(customerService, accountService, accountPermissionService, managePermissionsScreen);
         var manageTransactionsScreen = new ManageTransactionsScreen(customerService, accountService, transactionService);
         var dashboardScreen = new AdminDashboardScreen(manageAccountsScreen, manageTransactionsScreen);
         var welcomeScreen = new WelcomeScreen(loginScreen, registerScreen, dashboardScreen);

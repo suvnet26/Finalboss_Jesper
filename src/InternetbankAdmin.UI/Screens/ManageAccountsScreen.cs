@@ -2,6 +2,7 @@ namespace InternetbankAdmin.UI.Screens;
 
 using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Entities.Users;
+using Internetbank.Core.Enums;
 using Internetbank.Core.Interfaces;
 using InternetbankAdmin.UI.Helpers;
 
@@ -9,20 +10,29 @@ public class ManageAccountsScreen
 {
     private readonly ICustomerService _customerService;
     private readonly IAccountService _accountService;
+    private readonly IAccountPermissionService _accountPermissionService;
+    private readonly ManagePermissionsScreen _managePermissionsScreen;
 
-    public ManageAccountsScreen(ICustomerService customerService, IAccountService accountService)
+    public ManageAccountsScreen(
+        ICustomerService customerService,
+        IAccountService accountService,
+        IAccountPermissionService accountPermissionService,
+        ManagePermissionsScreen managePermissionsScreen)
     {
         _customerService = customerService;
         _accountService = accountService;
+        _accountPermissionService = accountPermissionService;
+        _managePermissionsScreen = managePermissionsScreen;
     }
 
-    public void Show()
+    public void Show(Admin admin)
     {
         while (true)
         {
-            ConsoleHelper.PrintHeader("Hantera bankkonton");
+            ConsoleHelper.PrintHeader("Hantera bankkonton och behörigheter");
             Console.WriteLine("1. Skapa bankkonto åt en kund");
             Console.WriteLine("2. Visa alla bankkonton för en kund");
+            Console.WriteLine("3. Hantera kontobehörigheter och dagliga gränser");
             Console.WriteLine("0. Tillbaka");
             Console.Write("\nVälj ett alternativ: ");
 
@@ -34,6 +44,10 @@ public class ManageAccountsScreen
 
                 case "2":
                     ViewCustomerAccounts();
+                    break;
+
+                case "3":
+                    _managePermissionsScreen.Show(admin);
                     break;
 
                 case "0":
@@ -123,7 +137,17 @@ public class ManageAccountsScreen
         {
             foreach (Account account in accounts)
             {
-                Console.WriteLine($"  [{account.AccountType}] {account.AccountNumber}  |  Saldo: {account.Balance:N2} kr");
+                AccountPermission? perm = _accountPermissionService.GetPermission(account.Id, customer.Id);
+                string roleText = perm?.RoleId switch
+                {
+                    Role.Owner => "Ägare",
+                    Role.CoOwner => "Medägare",
+                    Role.Child => "Barn",
+                    _ => "-"
+                };
+                string limitText = perm?.DailyLimit is not null ? $"  |  Daglig gräns: {perm.DailyLimit.Value:N2} kr" : string.Empty;
+
+                Console.WriteLine($"  [{account.AccountType}] {account.AccountNumber}  |  Saldo: {account.Balance:N2} kr  |  Roll: {roleText}{limitText}");
             }
         }
 
