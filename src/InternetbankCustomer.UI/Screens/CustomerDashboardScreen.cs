@@ -8,10 +8,12 @@ using InternetbankCustomer.UI.Helpers;
 public class CustomerDashboardScreen
 {
     private readonly IAccountService _accountService;
+    private readonly OpenAccountScreen _openAccountScreen;
 
-    public CustomerDashboardScreen(IAccountService accountService)
+    public CustomerDashboardScreen(IAccountService accountService, OpenAccountScreen openAccountScreen)
     {
         _accountService = accountService;
+        _openAccountScreen = openAccountScreen;
     }
 
     public void Show(Customer customer)
@@ -34,6 +36,10 @@ public class CustomerDashboardScreen
 
             switch (Console.ReadLine()?.Trim())
             {
+                case "4":
+                    _openAccountScreen.Show(customer);
+                    break;
+
                 case "0":
                     return;
 

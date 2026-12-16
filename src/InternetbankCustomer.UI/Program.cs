@@ -41,7 +41,8 @@ class Program
         // UI screens
         var loginScreen = new LoginScreen(customerAuthService);
         var registerScreen = new RegisterCustomerScreen(customerService);
-        var dashboardScreen = new CustomerDashboardScreen(accountService);
+        var openAccountScreen = new OpenAccountScreen(accountService);
+        var dashboardScreen = new CustomerDashboardScreen(accountService, openAccountScreen);
         var welcomeScreen = new WelcomeScreen(loginScreen, registerScreen, dashboardScreen);
 
         welcomeScreen.Show();
