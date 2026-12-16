@@ -18,6 +18,8 @@ public class AccountPermission
         {
             throw new ArgumentOutOfRangeException(nameof(roleId), "Ogiltig roll angiven.");
         }
+        ValidateDailyLimit(dailyLimit);
+
         CustomerId = customerId;
         AccountId = accountId;
         RoleId = roleId;
@@ -26,6 +28,7 @@ public class AccountPermission
 
     public void UpdateDailyLimit(decimal? newDailyLimit)
     {
+        ValidateDailyLimit(newDailyLimit);
         DailyLimit = newDailyLimit;
     }
 
@@ -36,5 +39,17 @@ public class AccountPermission
             throw new ArgumentOutOfRangeException(nameof(newRoleId), "Ogiltig roll angiven.");
         }
         RoleId = newRoleId;
+    }
+
+    private static void ValidateDailyLimit(decimal? dailyLimit)
+    {
+        if (dailyLimit is null)
+            return;
+
+        if (dailyLimit.Value <= 0)
+            throw new ArgumentOutOfRangeException(nameof(dailyLimit), "Daglig gräns måste vara större än 0.");
+
+        if (decimal.Round(dailyLimit.Value, 2) != dailyLimit.Value)
+            throw new ArgumentException("Daglig gräns får ha högst två decimaler.", nameof(dailyLimit));
     }
 }
