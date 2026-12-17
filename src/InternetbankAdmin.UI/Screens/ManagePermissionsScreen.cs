@@ -3,20 +3,20 @@ namespace InternetbankAdmin.UI.Screens;
 using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Enums;
-using Internetbank.Core.Interfaces;
+using Internetbank.Core.Services;
 using InternetbankAdmin.UI.Helpers;
 
 // låter en admin söka upp ett konto och lägga till/ta bort användare, byta roller eller ändra daglig gräns
 public class ManagePermissionsScreen
 {
-    private readonly ICustomerService _customerService;
-    private readonly IAccountService _accountService;
-    private readonly IAccountPermissionService _accountPermissionService;
+    private readonly CustomerService _customerService;
+    private readonly AccountService _accountService;
+    private readonly AccountPermissionService _accountPermissionService;
 
     public ManagePermissionsScreen(
-        ICustomerService customerService,
-        IAccountService accountService,
-        IAccountPermissionService accountPermissionService)
+        CustomerService customerService,
+        AccountService accountService,
+        AccountPermissionService accountPermissionService)
     {
         _customerService = customerService;
         _accountService = accountService;

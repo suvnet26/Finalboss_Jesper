@@ -4,7 +4,7 @@ using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Interfaces;
 
 // sköter logiken för bankkonton, t.ex. att öppna nya konton och slumpa fram kontonummer
-public class AccountService : IAccountService
+public class AccountService
 {
     // bara dom här kontotyperna är okej att öppna
     private static readonly string[] AllowedAccountTypes =

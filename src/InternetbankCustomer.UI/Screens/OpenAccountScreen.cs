@@ -2,15 +2,15 @@ namespace InternetbankCustomer.UI.Screens;
 
 using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Entities.Users;
-using Internetbank.Core.Interfaces;
+using Internetbank.Core.Services;
 using InternetbankCustomer.UI.Helpers;
 
 // låter en inloggad kund öppna ett nytt löne-, spar- eller ungdomskonto
 public class OpenAccountScreen
 {
-    private readonly IAccountService _accountService;
+    private readonly AccountService _accountService;
 
-    public OpenAccountScreen(IAccountService accountService)
+    public OpenAccountScreen(AccountService accountService)
     {
         _accountService = accountService;
     }

@@ -6,7 +6,7 @@ using Internetbank.Core.Entities.Transactions;
 using Internetbank.Core.Interfaces;
 
 // sköter alla regler runt överföringar, insättningar och uttag (typ saldo, behörighet och daglig gräns)
-public class TransactionService : ITransactionService
+public class TransactionService
 {
     private const int MaxMessageLength = 128;
     private const int MaxExternalSourceLength = 64;

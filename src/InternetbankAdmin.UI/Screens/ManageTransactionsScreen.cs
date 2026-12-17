@@ -3,20 +3,20 @@ namespace InternetbankAdmin.UI.Screens;
 using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Entities.Transactions;
 using Internetbank.Core.Entities.Users;
-using Internetbank.Core.Interfaces;
+using Internetbank.Core.Services;
 using InternetbankAdmin.UI.Helpers;
 
 // skärmen där admin kan göra insättningar, uttag, överföringar och kolla historik
 public class ManageTransactionsScreen
 {
-    private readonly ICustomerService _customerService;
-    private readonly IAccountService _accountService;
-    private readonly ITransactionService _transactionService;
+    private readonly CustomerService _customerService;
+    private readonly AccountService _accountService;
+    private readonly TransactionService _transactionService;
 
     public ManageTransactionsScreen(
-        ICustomerService customerService,
-        IAccountService accountService,
-        ITransactionService transactionService)
+        CustomerService customerService,
+        AccountService accountService,
+        TransactionService transactionService)
     {
         _customerService = customerService;
         _accountService = accountService;

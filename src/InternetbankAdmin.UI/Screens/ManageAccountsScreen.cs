@@ -3,21 +3,21 @@ namespace InternetbankAdmin.UI.Screens;
 using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Enums;
-using Internetbank.Core.Interfaces;
+using Internetbank.Core.Services;
 using InternetbankAdmin.UI.Helpers;
 
 // här kan en admin skapa bankkonton åt kunder, se en kunds konton och gå vidare till behörigheter
 public class ManageAccountsScreen
 {
-    private readonly ICustomerService _customerService;
-    private readonly IAccountService _accountService;
-    private readonly IAccountPermissionService _accountPermissionService;
+    private readonly CustomerService _customerService;
+    private readonly AccountService _accountService;
+    private readonly AccountPermissionService _accountPermissionService;
     private readonly ManagePermissionsScreen _managePermissionsScreen;
 
     public ManageAccountsScreen(
-        ICustomerService customerService,
-        IAccountService accountService,
-        IAccountPermissionService accountPermissionService,
+        CustomerService customerService,
+        AccountService accountService,
+        AccountPermissionService accountPermissionService,
         ManagePermissionsScreen managePermissionsScreen)
     {
         _customerService = customerService;

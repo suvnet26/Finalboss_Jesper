@@ -2,13 +2,13 @@ namespace InternetbankCustomer.UI.Screens;
 
 using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Entities.Users;
-using Internetbank.Core.Interfaces;
+using Internetbank.Core.Services;
 using InternetbankCustomer.UI.Helpers;
 
 // kundens startsida efter inloggning - visar alla konton och huvudmenyn
 public class CustomerDashboardScreen
 {
-    private readonly IAccountService _accountService;
+    private readonly AccountService _accountService;
     private readonly OpenAccountScreen _openAccountScreen;
     private readonly TransferScreen _transferScreen;
     private readonly DepositWithdrawScreen _depositWithdrawScreen;
@@ -16,7 +16,7 @@ public class CustomerDashboardScreen
     private readonly AccountPermissionsScreen _accountPermissionsScreen;
 
     public CustomerDashboardScreen(
-        IAccountService accountService,
+        AccountService accountService,
         OpenAccountScreen openAccountScreen,
         TransferScreen transferScreen,
         DepositWithdrawScreen depositWithdrawScreen,

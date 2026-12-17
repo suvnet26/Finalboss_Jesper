@@ -5,7 +5,7 @@ using Internetbank.Core.Enums;
 using Internetbank.Core.Interfaces;
 
 // här ligger alla regler för vem som får dela konton, byta roller och ändra dagliga gränser
-public class AccountPermissionService : IAccountPermissionService
+public class AccountPermissionService
 {
     private readonly IAccountPermissionRepo _accountPermissionRepo;
     private readonly IAccountRepo _accountRepo;

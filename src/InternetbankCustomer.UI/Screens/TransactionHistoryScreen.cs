@@ -3,16 +3,16 @@ namespace InternetbankCustomer.UI.Screens;
 using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Entities.Transactions;
 using Internetbank.Core.Entities.Users;
-using Internetbank.Core.Interfaces;
+using Internetbank.Core.Services;
 using InternetbankCustomer.UI.Helpers;
 
 // visar alla gamla transaktioner för ett valt konto med + eller - beroende på om pengarna kom in eller ut
 public class TransactionHistoryScreen
 {
-    private readonly IAccountService _accountService;
-    private readonly ITransactionService _transactionService;
+    private readonly AccountService _accountService;
+    private readonly TransactionService _transactionService;
 
-    public TransactionHistoryScreen(IAccountService accountService, ITransactionService transactionService)
+    public TransactionHistoryScreen(AccountService accountService, TransactionService transactionService)
     {
         _accountService = accountService;
         _transactionService = transactionService;

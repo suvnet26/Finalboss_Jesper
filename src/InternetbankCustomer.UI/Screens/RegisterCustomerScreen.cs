@@ -1,15 +1,15 @@
 namespace InternetbankCustomer.UI.Screens;
 
 using Internetbank.Core.Entities.Users;
-using Internetbank.Core.Interfaces;
+using Internetbank.Core.Services;
 using InternetbankCustomer.UI.Helpers;
 
 // skärmen för att skapa ett nytt kundkonto (all validering och lösenordshashning sker i CustomerService)
 public class RegisterCustomerScreen
 {
-    private readonly ICustomerService _customerService;
+    private readonly CustomerService _customerService;
 
-    public RegisterCustomerScreen(ICustomerService customerService)
+    public RegisterCustomerScreen(CustomerService customerService)
     {
         _customerService = customerService;
     }

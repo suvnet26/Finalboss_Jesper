@@ -3,20 +3,20 @@ namespace InternetbankCustomer.UI.Screens;
 using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Entities.Users;
 using Internetbank.Core.Enums;
-using Internetbank.Core.Interfaces;
+using Internetbank.Core.Services;
 using InternetbankCustomer.UI.Helpers;
 
 // här hanterar kunder behörigheter på sina konton (olika menyer beroende på om man är Ägare, Medägare eller Barn)
 public class AccountPermissionsScreen
 {
-    private readonly IAccountService _accountService;
-    private readonly IAccountPermissionService _accountPermissionService;
-    private readonly ICustomerService _customerService;
+    private readonly AccountService _accountService;
+    private readonly AccountPermissionService _accountPermissionService;
+    private readonly CustomerService _customerService;
 
     public AccountPermissionsScreen(
-        IAccountService accountService,
-        IAccountPermissionService accountPermissionService,
-        ICustomerService customerService)
+        AccountService accountService,
+        AccountPermissionService accountPermissionService,
+        CustomerService customerService)
     {
         _accountService = accountService;
         _accountPermissionService = accountPermissionService;

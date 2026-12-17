@@ -3,16 +3,16 @@ namespace InternetbankCustomer.UI.Screens;
 using Internetbank.Core.Entities.Accounts;
 using Internetbank.Core.Entities.Transactions;
 using Internetbank.Core.Entities.Users;
-using Internetbank.Core.Interfaces;
+using Internetbank.Core.Services;
 using InternetbankCustomer.UI.Helpers;
 
 // skärmen för att sätta in eller ta ut pengar (t.ex. via Swish, Bankomat eller bankkontor)
 public class DepositWithdrawScreen
 {
-    private readonly IAccountService _accountService;
-    private readonly ITransactionService _transactionService;
+    private readonly AccountService _accountService;
+    private readonly TransactionService _transactionService;
 
-    public DepositWithdrawScreen(IAccountService accountService, ITransactionService transactionService)
+    public DepositWithdrawScreen(AccountService accountService, TransactionService transactionService)
     {
         _accountService = accountService;
         _transactionService = transactionService;

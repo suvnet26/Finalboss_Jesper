@@ -4,7 +4,7 @@ using Internetbank.Core.Interfaces;
 using Internetbank.Core.Validation;
 
 // sköter kund-grejer som att registrera nya kunder och hämta kunder
-public class CustomerService : ICustomerService
+public class CustomerService
 {
     private readonly ICustomerRepo _customerRepo;
     private readonly IPasswordHasher _passwordHasher;

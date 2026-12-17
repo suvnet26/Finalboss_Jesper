@@ -4,7 +4,7 @@ using Internetbank.Core.Interfaces;
 using Internetbank.Core.Validation;
 
 // sköter registrering och hämtning av administratörer
-public class AdminService : IAdminService
+public class AdminService
 {
     private readonly IAdminRepo _adminRepo;
     private readonly IPasswordHasher _passwordHasher;

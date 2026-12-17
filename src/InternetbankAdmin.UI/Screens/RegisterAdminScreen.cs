@@ -1,15 +1,15 @@
 namespace InternetbankAdmin.UI.Screens;
 
 using Internetbank.Core.Entities.Users;
-using Internetbank.Core.Interfaces;
+using Internetbank.Core.Services;
 using InternetbankAdmin.UI.Helpers;
 
 // skärmen för att registrera en ny administratör
 public class RegisterAdminScreen
 {
-    private readonly IAdminService _adminService;
+    private readonly AdminService _adminService;
 
-    public RegisterAdminScreen(IAdminService adminService)
+    public RegisterAdminScreen(AdminService adminService)
     {
         _adminService = adminService;
     }

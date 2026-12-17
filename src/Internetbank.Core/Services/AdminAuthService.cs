@@ -4,7 +4,7 @@ using Internetbank.Core.Interfaces;
 using Internetbank.Core.Validation;
 
 // sköter inloggning för admins (funkar i princip likadant som CustomerAuthService)
-public class AdminAuthService : IAdminAuthService
+public class AdminAuthService
 {
     private readonly IAdminLoginRepo _adminLoginRepo;
     private readonly IAdminRepo _adminRepo;

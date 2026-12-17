@@ -4,7 +4,7 @@ using Internetbank.Core.Interfaces;
 using Internetbank.Core.Validation;
 
 // sköter inloggningen för kunder
-public class CustomerAuthService : ICustomerAuthService
+public class CustomerAuthService
 {
     private readonly ICustomerLoginRepo _customerLoginRepo;
     private readonly ICustomerRepo _customerRepo;

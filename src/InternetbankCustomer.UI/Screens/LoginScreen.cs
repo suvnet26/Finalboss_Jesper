@@ -1,15 +1,15 @@
 namespace InternetbankCustomer.UI.Screens;
 
 using Internetbank.Core.Entities.Users;
-using Internetbank.Core.Interfaces;
+using Internetbank.Core.Services;
 using InternetbankCustomer.UI.Helpers;
 
 // inloggningsskärmen för kunder
 public class LoginScreen
 {
-    private readonly ICustomerAuthService _authService;
+    private readonly CustomerAuthService _authService;
 
-    public LoginScreen(ICustomerAuthService authService)
+    public LoginScreen(CustomerAuthService authService)
     {
         _authService = authService;
     }

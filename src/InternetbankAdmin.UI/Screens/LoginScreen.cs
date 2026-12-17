@@ -1,15 +1,15 @@
 namespace InternetbankAdmin.UI.Screens;
 
 using Internetbank.Core.Entities.Users;
-using Internetbank.Core.Interfaces;
+using Internetbank.Core.Services;
 using InternetbankAdmin.UI.Helpers;
 
 // skärmen för att logga in som admin
 public class LoginScreen
 {
-    private readonly IAdminAuthService _authService;
+    private readonly AdminAuthService _authService;
 
-    public LoginScreen(IAdminAuthService authService)
+    public LoginScreen(AdminAuthService authService)
     {
         _authService = authService;
     }
