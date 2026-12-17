@@ -45,7 +45,6 @@ public class CustomerDashboardScreen
             Console.WriteLine("3. Visa transaktionshistorik");
             Console.WriteLine("4. Öppna ett nytt bankkonto");
             Console.WriteLine("5. Hantera kontobehörigheter");
-            Console.WriteLine("6. Kontoinställningar och lösenord");
             Console.WriteLine("0. Logga ut");
             Console.Write("\nVälj ett alternativ: ");
 
@@ -75,7 +74,7 @@ public class CustomerDashboardScreen
                     return;
 
                 default:
-                    ConsoleHelper.Pause("Funktionen är inte implementerad än. Tryck på valfri tangent...");
+                    ConsoleHelper.Pause("Ogiltigt val. Försök igen.");
                     break;
             }
         }
@@ -85,24 +84,17 @@ public class CustomerDashboardScreen
     {
         Console.WriteLine("Dina konton:");
 
-        try
+        List<Account> accounts = _accountService.GetAccessibleAccounts(customerId).ToList();
+
+        if (accounts.Count == 0)
         {
-            List<Account> accounts = _accountService.GetAccessibleAccounts(customerId).ToList();
-
-            if (accounts.Count == 0)
-            {
-                Console.WriteLine("  (Inga bankkonton än)");
-                return;
-            }
-
-            foreach (Account account in accounts)
-            {
-                Console.WriteLine($"  [{account.AccountType}] {account.AccountNumber}  |  Saldo: {account.Balance:N2} kr");
-            }
+            Console.WriteLine("  (Inga bankkonton än)");
+            return;
         }
-        catch (NotImplementedException)
+
+        foreach (Account account in accounts)
         {
-            Console.WriteLine("  (Kontolistan är inte implementerad än)");
+            Console.WriteLine($"  [{account.AccountType}] {account.AccountNumber}  |  Saldo: {account.Balance:N2} kr");
         }
     }
 }

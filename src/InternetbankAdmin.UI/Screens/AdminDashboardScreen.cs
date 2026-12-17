@@ -24,22 +24,18 @@ public class AdminDashboardScreen
             ConsoleHelper.PrintHeader($"Adminpanel — {admin.FName} {admin.LName}");
 
             Console.WriteLine("--- Vad vill du göra? ---");
-            Console.WriteLine("1. Hantera kunder");
-            Console.WriteLine("2. Hantera bankkonton och behörigheter");
-            Console.WriteLine("3. Hantera och visa transaktioner");
-            Console.WriteLine("4. Hantera inloggningar (aktivera / lås upp)");
-            Console.WriteLine("5. Hantera administratörer");
-            Console.WriteLine("6. Egna kontoinställningar och lösenord");
+            Console.WriteLine("1. Hantera bankkonton och behörigheter");
+            Console.WriteLine("2. Hantera och visa transaktioner");
             Console.WriteLine("0. Logga ut");
             Console.Write("\nVälj ett alternativ: ");
 
             switch (Console.ReadLine()?.Trim())
             {
-                case "2":
+                case "1":
                     _manageAccountsScreen.Show(admin);
                     break;
 
-                case "3":
+                case "2":
                     _manageTransactionsScreen.Show(admin);
                     break;
 
@@ -47,7 +43,7 @@ public class AdminDashboardScreen
                     return;
 
                 default:
-                    ConsoleHelper.Pause("Funktionen är inte implementerad än. Tryck på valfri tangent...");
+                    ConsoleHelper.Pause("Ogiltigt val. Försök igen.");
                     break;
             }
         }
