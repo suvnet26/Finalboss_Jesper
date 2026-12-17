@@ -60,16 +60,6 @@ public class CustomerService
         return new Customer(newId, fName, lName, ssn, email, address, phoneNr);
     }
 
-    public bool UpdateContactInfo(int customerId, string email, string address, string phoneNr)
-    {
-        throw new NotImplementedException();
-    }
-
-    public bool UpdateCustomer(int customerId, string fName, string lName, string email, string address, string phoneNr)
-    {
-        throw new NotImplementedException();
-    }
-
     public Customer? GetById(int customerId)
     {
         return _customerRepo.GetById(customerId);
@@ -78,15 +68,5 @@ public class CustomerService
     public Customer? GetBySsn(string ssn)
     {
         return _customerRepo.GetBySsn(SsnValidator.NormalizeForLookup(ssn));
-    }
-
-    public IEnumerable<Customer> GetAll()
-    {
-        throw new NotImplementedException();
-    }
-
-    public IEnumerable<Customer> Search(string searchTerm)
-    {
-        throw new NotImplementedException();
     }
 }

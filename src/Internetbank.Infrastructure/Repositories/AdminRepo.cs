@@ -77,14 +77,4 @@ public class AdminRepo : BaseRepo, IAdminRepo
         using var connection = OpenConnection();
         return connection.QuerySingleOrDefault<Admin>(sql, new { Email = email });
     }
-
-    public IEnumerable<Admin> GetAll()
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Update(Admin admin)
-    {
-        throw new NotImplementedException();
-    }
 }

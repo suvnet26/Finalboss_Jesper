@@ -51,12 +51,5 @@ public class CustomerAuthService
 
         return _customerRepo.GetById(login.CustomerId);
     }
-
-    
-    public bool ChangePassword(int customerId, string currentPassword, string newPassword)
-    {
-        throw new NotImplementedException();
-    }
-
 }
 

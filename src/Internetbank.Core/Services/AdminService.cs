@@ -54,16 +54,6 @@ public class AdminService
         return new Admin(newId, fName, lName, ssn, email, address);
     }
 
-    public bool UpdateContactInfo(int adminId, string email, string address)
-    {
-        throw new NotImplementedException();
-    }
-
-    public bool UpdateAdmin(int adminId, string fName, string lName, string email, string address)
-    {
-        throw new NotImplementedException();
-    }
-
     public Admin? GetById(int adminId)
     {
         return _adminRepo.GetById(adminId);
@@ -72,10 +62,5 @@ public class AdminService
     public Admin? GetBySsn(string ssn)
     {
         return _adminRepo.GetBySsn(SsnValidator.NormalizeForLookup(ssn));
-    }
-
-    public IEnumerable<Admin> GetAll()
-    {
-        throw new NotImplementedException();
     }
 }

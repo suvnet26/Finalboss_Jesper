@@ -79,19 +79,4 @@ public class CustomerRepo : BaseRepo, ICustomerRepo
         using var connection = OpenConnection();
         return connection.QuerySingleOrDefault<Customer>(sql, new { Email = email });
     }
-
-    public IEnumerable<Customer> GetAll()
-    {
-        throw new NotImplementedException();
-    }
-
-    public IEnumerable<Customer> Search(string searchTerm)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Update(Customer customer)
-    {
-        throw new NotImplementedException();
-    }
 }

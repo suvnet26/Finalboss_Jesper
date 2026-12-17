@@ -48,9 +48,4 @@ public class AdminAuthService
 
         return _adminRepo.GetById(login.AdminId);
     }
-
-    public bool ChangePassword(int adminId, string currentPassword, string newPassword)
-    {
-        throw new NotImplementedException();
-    }
 }

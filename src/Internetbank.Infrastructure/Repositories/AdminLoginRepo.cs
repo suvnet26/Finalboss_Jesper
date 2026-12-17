@@ -9,18 +9,6 @@ public class AdminLoginRepo : BaseRepo, IAdminLoginRepo
 {
     public AdminLoginRepo(string connectionString) : base(connectionString) { }
 
-    public AdminLogin? GetByAdminId(int adminId)
-    {
-        const string sql = """
-            SELECT AdminId, PasswordHash, LastLogin, FailedAttempts, LockedUntil, IsActive
-            FROM AdminLogin
-            WHERE AdminId = @AdminId;
-            """;
-
-        using var connection = OpenConnection();
-        return connection.QuerySingleOrDefault<AdminLogin>(sql, new { AdminId = adminId });
-    }
-
     // joinar med Admin-tabellen så vi kan slå upp inloggningen med personnummer
     public AdminLogin? GetBySsn(string ssn)
     {

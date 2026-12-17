@@ -9,18 +9,6 @@ public class CustomerLoginRepo : BaseRepo, ICustomerLoginRepo
 {
     public CustomerLoginRepo(string connectionString) : base(connectionString) { }
 
-    public CustomerLogin? GetByCustomerId(int customerId)
-    {
-        const string sql = """
-            SELECT CustomerId, PasswordHash, LastLogin, FailedAttempts, LockedUntil, IsActive
-            FROM CustomerLogin
-            WHERE CustomerId = @CustomerId;
-            """;
-
-        using var connection = OpenConnection();
-        return connection.QuerySingleOrDefault<CustomerLogin>(sql, new { CustomerId = customerId });
-    }
-
     // joinar med Customer-tabellen för att hitta inloggningen via personnummer
     public CustomerLogin? GetBySsn(string ssn)
     {

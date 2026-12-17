@@ -7,7 +7,4 @@ public interface ICustomerRepo
     Customer? GetById(int id);
     Customer? GetBySsn(string ssn);
     Customer? GetByEmail(string email);
-    IEnumerable<Customer> GetAll();
-    IEnumerable<Customer> Search(string searchTerm);
-    void Update(Customer customer);
 }
