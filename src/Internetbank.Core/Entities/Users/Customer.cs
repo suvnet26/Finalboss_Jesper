@@ -6,7 +6,10 @@ public class Customer : UserBase
     public string PhoneNr { get; private set; }
 
     // tom konstruktor för Dapper
-    private Customer(){}
+    private Customer()
+    {
+        PhoneNr = string.Empty;
+    }
 
     public Customer(int id, string fName, string lName, string ssn, string email, string address, string phoneNr)
         : base(id, fName, lName, ssn, email, address)

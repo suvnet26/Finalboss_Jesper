@@ -10,7 +10,11 @@ public class CustomerLogin
     public DateTime? LockedUntil { get; private set; }
     public bool IsActive { get; private set; }
 
-    private CustomerLogin(){} // tom konstruktor som Dapper behöver
+    // tom konstruktor som Dapper behöver
+    private CustomerLogin()
+    {
+        PasswordHash = string.Empty;
+    }
 
     public CustomerLogin(int customerId, string passwordHash)
     {

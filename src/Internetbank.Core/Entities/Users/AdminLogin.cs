@@ -9,7 +9,11 @@ public class AdminLogin
     public int FailedAttempts { get; private set; }
     public DateTime? LockedUntil { get; private set; }
     public bool IsActive { get; private set; }
-    private AdminLogin(){} // tom konstruktor för Dapper
+    // tom konstruktor för Dapper
+    private AdminLogin()
+    {
+        PasswordHash = string.Empty;
+    }
     public AdminLogin(int adminId, string passwordHash)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(adminId);

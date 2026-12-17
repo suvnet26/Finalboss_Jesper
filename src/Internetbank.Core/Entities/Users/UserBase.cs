@@ -10,7 +10,14 @@ public abstract class UserBase
     public string Email { get; protected set; }
     public string Address { get; protected set; }
 
-    protected UserBase(){}
+    protected UserBase()
+    {
+        FName = string.Empty;
+        LName = string.Empty;
+        SSN = string.Empty;
+        Email = string.Empty;
+        Address = string.Empty;
+    }
 
     protected UserBase(int id, string fName, string lName, string ssn, string email, string address)
     {

@@ -19,7 +19,10 @@ public record Transaction
     public int? InitiatedByAdminId { get; init; }
 
     // tom konstruktor för Dapper
-    private Transaction() { }
+    private Transaction()
+    {
+        TransactionType = string.Empty;
+    }
 
     public Transaction(int id, int? fromAccountId, int? toAccountId, string? externalSource, decimal amount, DateTime transactionDate, string? message, string transactionType, int? initiatedByCustomerId, int? initiatedByAdminId)
     {
